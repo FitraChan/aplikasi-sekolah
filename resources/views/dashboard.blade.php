@@ -305,7 +305,7 @@
                     </th>
 
                     <th class="whitespace-nowrap px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-emerald-600">
-                        Sudah Bayar
+                        Jumlah Pendaftar
                     </th>
 
                     <th class="whitespace-nowrap px-5 py-4 text-right text-xs font-bold uppercase tracking-wider text-blue-600">
@@ -575,254 +575,218 @@
   {{-- =========================================================
         RINGKASAN PEMBAYARAN
     ========================================================== --}}
-  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+  @foreach ([
+    [
+        'judul' => 'Ringkasan Pembayaran Calon Siswa',
+        'keterangan' => 'Rekap kewajiban dan pembayaran PPDB',
+        'data' => $bayarRegistrasi,
+        'warna' => 'blue'
+    ],
+    [
+        'judul' => 'Ringkasan Pembayaran Siswa',
+        'keterangan' => 'Rekap kewajiban dan pembayaran akademik',
+        'data' => $bayarSiswa,
+        'warna' => 'emerald'
+    ]
+] as $laporan)
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm mb-6">
 
     <div class="p-5 border-b border-slate-200">
 
-      <h2 class="text-lg font-semibold text-slate-800">
-        Ringkasan Pembayaran
-      </h2>
+        <h2 class="text-lg font-semibold text-slate-800">
+            {{ $laporan['judul'] }}
+        </h2>
 
-      <p class="text-sm text-slate-500 mt-1">
-        Rekap kewajiban dan pembayaran siswa
-      </p>
+        <p class="text-sm text-slate-500 mt-1">
+            {{ $laporan['keterangan'] }}
+        </p>
 
     </div>
 
+    @php
+        $totalKewajiban = 0;
+        $totalPotongan = 0;
+        $totalBayar = 0;
+        $totalSisa = 0;
+        $totalBelumBayar = 0;
+    @endphp
 
     <div class="overflow-x-auto">
 
-      <table class="w-full text-sm">
+        <table class="w-full text-sm">
 
-        <thead class="bg-slate-50 border-b border-slate-200">
+            <thead class="bg-slate-50 border-b border-slate-200">
 
-          <tr>
+                <tr>
+                    <th class="px-5 py-3 text-left">Tahun</th>
+                    <th class="px-5 py-3 text-right">Kewajiban</th>
+                    <th class="px-5 py-3 text-right">Potongan</th>
+                    <th class="px-5 py-3 text-right">Sudah Bayar</th>
+                    <th class="px-5 py-3 text-right">Sisa</th>
+                    
+                    <th class="px-5 py-3 text-left">Progress</th>
+                </tr>
 
-            <th class="px-5 py-3 text-left font-semibold text-slate-600">
-              Tahun
-            </th>
+            </thead>
 
-            <th class="px-5 py-3 text-right font-semibold text-slate-600">
-              Kewajiban
-            </th>
+            <tbody class="divide-y divide-slate-100">
 
-            <th class="px-5 py-3 text-right font-semibold text-slate-600">
-              Potongan
-            </th>
+                @forelse($laporan['data'] as $item)
 
-            <th class="px-5 py-3 text-right font-semibold text-slate-600">
-              Sudah Bayar
-            </th>
+                    @php
 
-            <th class="px-5 py-3 text-right font-semibold text-slate-600">
-              Sisa
-            </th>
+                        $kewajiban = $item->SUMK2 ?? 0;
+                        $potongan = $item->SUMP ?? 0;
+                        $bayar = $item->total_bayar ?? 0;
 
-            <th class="px-5 py-3 text-right font-semibold text-slate-600">
-              Belum Bayar
-            </th>
+                        $total = max($kewajiban - $potongan, 0);
 
-            <th class="px-5 py-3 text-left font-semibold text-slate-600">
-              Progress
-            </th>
+                        $sisa = max($total - $bayar, 0);
 
-          </tr>
+                        $progress = $total > 0
+                            ? min(($bayar / $total) * 100, 100)
+                            : 0;
 
-        </thead>
+                        $totalKewajiban += $kewajiban;
+                        $totalPotongan += $potongan;
+                        $totalBayar += $bayar;
+                        $totalSisa += $sisa;
 
+                        $totalBelumBayar += $item->jml_belum_bayar ?? 0;
 
-        <tbody class="divide-y divide-slate-100">
+                    @endphp
 
-          @php
+                    <tr class="hover:bg-slate-50 transition">
 
-          $totalKewajiban = 0;
-          $totalPotongan = 0;
-          $totalBayar = 0;
-          $totalSisa = 0;
-          $totalBelumBayar = 0;
+                        <td class="px-5 py-4 font-medium text-slate-700">
+                            {{ $item->thn_ajaran ?? '-' }}
+                        </td>
 
-          @endphp
+                        <td class="px-5 py-4 text-right">
+                            Rp {{ number_format($kewajiban, 0, ',', '.') }}
+                        </td>
 
+                        <td class="px-5 py-4 text-right text-amber-600">
+                            Rp {{ number_format($potongan, 0, ',', '.') }}
+                        </td>
 
-          @forelse($hasil as $item)
+                        <td class="px-5 py-4 text-right font-semibold text-emerald-600">
+                            Rp {{ number_format($bayar, 0, ',', '.') }}
+                        </td>
 
-          @php
+                        <td class="px-5 py-4 text-right text-red-500">
+                            Rp {{ number_format($sisa, 0, ',', '.') }}
+                        </td>
 
-          $kewajiban = $item->SUMK2 ?? 0;
+                      
 
-          $potongan = $item->SUMP ?? 0;
+                        <td class="px-5 py-4 min-w-[180px]">
 
-          $bayar = $item->SUMB ?? 0;
+                            <div class="flex items-center gap-3">
 
-          $total = max($kewajiban - $potongan, 0);
+                                <div class="flex-1">
+                                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                        <div
+                                            class="h-full bg-{{ $laporan['warna'] }}-500 rounded-full"
+                                            style="width: {{ $progress }}%">
+                                        </div>
+                                    </div>
+                                </div>
 
-          $sisa = max($total - $bayar, 0);
+                                <span class="text-xs font-semibold text-slate-600 w-12 text-right">
+                                    {{ number_format($progress, 1) }}%
+                                </span>
 
-          $progress = $total > 0
-          ? ($bayar / $total) * 100
-          : 0;
+                            </div>
 
-          $progress = min($progress, 100);
+                        </td>
 
-          $totalKewajiban += $kewajiban;
-          $totalPotongan += $potongan;
-          $totalBayar += $bayar;
-          $totalSisa += $sisa;
+                    </tr>
 
-          $totalBelumBayar += $item->jml_belum_bayar ?? 0;
+                @empty
 
-          @endphp
+                    <tr>
+                        <td colspan="7" class="px-5 py-10 text-center text-slate-500">
+                            Belum ada data pembayaran.
+                        </td>
+                    </tr>
 
+                @endforelse
 
-          <tr class="hover:bg-slate-50 transition">
+            </tbody>
 
-            <td class="px-5 py-4 font-medium text-slate-700">
-              {{ $item->thn_ajaran ?? '-' }}
-            </td>
+            @php
 
-            <td class="px-5 py-4 text-right">
-              Rp {{ number_format($kewajiban, 0, ',', '.') }}
-            </td>
+                $totalWajibBayar = max(
+                    $totalKewajiban - $totalPotongan,
+                    0
+                );
 
-            <td class="px-5 py-4 text-right text-amber-600">
-              Rp {{ number_format($potongan, 0, ',', '.') }}
-            </td>
+                $totalProgress = $totalWajibBayar > 0
+                    ? min(($totalBayar / $totalWajibBayar) * 100, 100)
+                    : 0;
 
-            <td class="px-5 py-4 text-right font-semibold text-emerald-600">
-              Rp {{ number_format($bayar, 0, ',', '.') }}
-            </td>
+            @endphp
 
-            <td class="px-5 py-4 text-right text-red-500">
-              Rp {{ number_format($sisa, 0, ',', '.') }}
-            </td>
+            <tfoot class="bg-slate-50 border-t border-slate-200">
 
-            <td class="px-5 py-4 text-right">
-              {{ number_format($item->jml_belum_bayar ?? 0) }}
-            </td>
+                <tr>
 
-            <td class="px-5 py-4 min-w-[180px]">
+                    <td class="px-5 py-4 font-bold">
+                        TOTAL
+                    </td>
 
-              <div class="flex items-center gap-3">
+                    <td class="px-5 py-4 text-right font-bold">
+                        Rp {{ number_format($totalKewajiban, 0, ',', '.') }}
+                    </td>
 
-                <div class="flex-1">
+                    <td class="px-5 py-4 text-right font-bold text-amber-600">
+                        Rp {{ number_format($totalPotongan, 0, ',', '.') }}
+                    </td>
 
-                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <td class="px-5 py-4 text-right font-bold text-emerald-600">
+                        Rp {{ number_format($totalBayar, 0, ',', '.') }}
+                    </td>
 
-                    <div
-                      class="h-full bg-blue-500 rounded-full"
-                      style="width: {{ $progress }}%">
-                    </div>
+                    <td class="px-5 py-4 text-right font-bold text-red-500">
+                        Rp {{ number_format($totalSisa, 0, ',', '.') }}
+                    </td>
 
-                  </div>
+                    
 
-                </div>
+                    <td class="px-5 py-4 min-w-[180px]">
 
-                <span class="text-xs font-semibold text-slate-600 w-12 text-right">
-                  {{ number_format($progress, 1) }}%
-                </span>
+                        <div class="flex items-center gap-3">
 
-              </div>
+                            <div class="flex-1">
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div
+                                        class="h-full bg-emerald-500 rounded-full"
+                                        style="width: {{ $totalProgress }}%">
+                                    </div>
+                                </div>
+                            </div>
 
-            </td>
+                            <span class="text-xs font-bold">
+                                {{ number_format($totalProgress, 1) }}%
+                            </span>
 
-          </tr>
+                        </div>
 
-          @empty
+                    </td>
 
-          <tr>
+                </tr>
 
-            <td
-              colspan="7"
-              class="px-5 py-10 text-center text-slate-500">
+            </tfoot>
 
-              Belum ada data pembayaran.
-
-            </td>
-
-          </tr>
-
-          @endforelse
-
-        </tbody>
-
-
-        {{-- TOTAL --}}
-        <tfoot class="bg-slate-50 border-t border-slate-200">
-
-          <tr>
-
-            <td class="px-5 py-4 font-bold text-slate-800">
-              TOTAL
-            </td>
-
-            <td class="px-5 py-4 text-right font-bold">
-              Rp {{ number_format($totalKewajiban, 0, ',', '.') }}
-            </td>
-
-            <td class="px-5 py-4 text-right font-bold text-amber-600">
-              Rp {{ number_format($totalPotongan, 0, ',', '.') }}
-            </td>
-
-            <td class="px-5 py-4 text-right font-bold text-emerald-600">
-              Rp {{ number_format($totalBayar, 0, ',', '.') }}
-            </td>
-
-            <td class="px-5 py-4 text-right font-bold text-red-500">
-              Rp {{ number_format($totalSisa, 0, ',', '.') }}
-            </td>
-
-            <td class="px-5 py-4 text-right font-bold">
-              {{ number_format($totalBelumBayar) }}
-            </td>
-
-            <td class="px-5 py-4">
-              @php
-
-              $totalWajibBayar = max(
-              $totalKewajiban - $totalPotongan,
-              0
-              );
-
-              $totalProgress = $totalWajibBayar > 0
-              ? ($totalBayar / $totalWajibBayar) * 100
-              : 0;
-
-              $totalProgress = min($totalProgress, 100);
-
-              @endphp
-
-              <div class="flex items-center gap-3">
-
-                <div class="flex-1">
-
-                  <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-
-                    <div
-                      class="h-full bg-emerald-500 rounded-full"
-                      style="width: {{ $totalProgress }}%">
-                    </div>
-
-                  </div>
-
-                </div>
-
-                <span class="text-xs font-bold text-slate-700">
-                  {{ number_format($totalProgress, 1) }}%
-                </span>
-
-              </div>
-
-            </td>
-
-          </tr>
-
-        </tfoot>
-
-      </table>
+        </table>
 
     </div>
 
-  </div>
+</div>
+
+@endforeach
 
 </main>
 

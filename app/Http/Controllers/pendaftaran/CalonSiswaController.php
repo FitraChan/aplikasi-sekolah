@@ -279,6 +279,27 @@ class CalonSiswaController extends Controller
         $jobs = Pekerjaan::orderBy('nama_pekerjaan', 'asc')->get();
         $agama = Agama::orderBy('nama_agama', 'asc')->get();
         $sts_daftar = StatusDaftar::orderBy('keterangan', 'asc')->get();
+        $set_kelas = DB::table('tb_kelas as k')
+                        ->leftJoin('tb_jurusan as j', 'k.id_jurusan', '=', 'j.id')
+                        ->leftJoin('tb_siswa as s', function ($join) {
+                            $join->on('k.idx', '=', 's.id_kelas')
+                                ->where('s.id_thn_ajaran', '=', $this->tahun);
+                        })
+                        ->select(
+                            DB::raw('MAX(k.id) AS id'),
+                            DB::raw('MAX(k.nama_kelas) AS nama_kelas'),
+                            DB::raw('MAX(k.id_jurusan) AS id_jurusan'),
+                            DB::raw('MAX(k.kelas) AS kelas'),
+                            DB::raw('MAX(k.alias) AS alias'),
+                            'k.idx',
+                            DB::raw('k.idx AS id_kelas'),
+                            DB::raw('MAX(j.jumlah_siswa) AS kuota_kelas'),
+                            DB::raw('MAX(s.sts_siswa) AS sts_siswa'),
+                            DB::raw('COUNT(s.nipd) AS jml_siswa_di_kelas'),
+                            DB::raw('MAX(j.jumlah_siswa) - COUNT(s.nipd) AS sisa_kuota')
+                        )
+                        ->groupBy('k.idx')
+                        ->get();
 
         $dataIpaymu = IpaymuBayar::with([
             'detailBayar',
@@ -313,7 +334,8 @@ class CalonSiswaController extends Controller
                 'stsdaftar',
                 'bukti',
                 'itemBayar',
-                'dataIpaymu'
+                'dataIpaymu',
+                'set_kelas'
             )
         );
     }
@@ -1417,7 +1439,7 @@ class CalonSiswaController extends Controller
                 */
                 $siswa = Siswa::create([
                     'id_cawa'             => $calonSiswa->id,
-                    'id_user' => $user?->id,
+                    'id_user'             => $user?->id,
                     'no_daftar'           => $calonSiswa->no_daftar,
                     'nipd'                => $request->nipd,
                     'no_registrasi_ulang' => $calonSiswa->no_registrasi_ulang,
@@ -1469,7 +1491,7 @@ class CalonSiswaController extends Controller
                     'id_thn_ajaran'       => $calonSiswa->id_thn_ajaran,
 
                     'password'            => $calonSiswa->password,
-                    'id_user'             => $calonSiswa->id_user,
+                    //'id_user'             => $calonSiswa->id_user,
 
                     'sts_siswa'           => 1,
                     'is_aktif'            => 1,
@@ -1513,8 +1535,13 @@ class CalonSiswaController extends Controller
                         'no_kwitansi'  => $bayarRegis->no_kwitansi,
                         'keterangan'   => $bayarRegis->keterangan,
                         'tot_bayar'    => $bayarRegis->tot_bayar,
-                        'tot_kwajiban' => $bayarRegis->total_kwajiban
+                        'tot_kwajiban' => $bayarRegis->total_kwajiban,                      
+                        'id_bayar_regis' => $bayarRegis->id,
+                        'sts_trans'      => $bayarRegis->sts_trans
                     ]);
+
+                    
+                    BayarCalonSiswa::where('id',$bayarRegis->id)->update(['status_migrasi' => 1]);
 
                     /*
                     * 6. Ambil detail pembayaran registrasi.
@@ -1537,7 +1564,11 @@ class CalonSiswaController extends Controller
                             'potongan' => $detail->potongan,
                         ]);
                     }
-                }
+                } // foreach ($pembayaranRegis as $bayarRegis) {
+
+
+
+
 
                 /*
                 * 8. Ubah status calon siswa.

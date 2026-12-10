@@ -55,6 +55,15 @@ use App\Http\Controllers\pendaftaran\HasilTestWawancaraController;
 
 use App\Http\Controllers\siswa\SiswaController;
 
+use App\Http\Controllers\nilai\CapaianPembelajaranController;
+use App\Http\Controllers\nilai\TujuanPembelajaranController;
+use App\Http\Controllers\nilai\AlurTujuanPembelajaranController;
+use App\Http\Controllers\nilai\PenilaianController;
+use App\Http\Controllers\nilai\NilaiSiswaController;
+use App\Http\Controllers\nilai\NilaiTpController;
+use App\Http\Controllers\nilai\NilaiAkhirMapelController;
+use App\Http\Controllers\nilai\RaporController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -329,6 +338,55 @@ Route::middleware(['auth', 'role:admin|keuangan'])->group(function () {
 
 
 Route::middleware(['auth', 'role:admin|Pendaftaran|keuangan|Akademik'])->group(function () {
+
+
+Route::get(
+    '/nilai/alur-tujuan-pembelajaran',
+    [AlurTujuanPembelajaranController::class, 'halaman']
+)->name('nilai.alur-tujuan-pembelajaran.index');
+
+
+Route::get(
+    '/nilai/capaian-pembelajaran',
+    [CapaianPembelajaranController::class, 'halaman']
+)->name('nilai.capaian-pembelajaran.index');
+
+Route::get(
+    '/nilai/nilai-akhir-mapel',
+    [NilaiAkhirMapelController::class, 'halaman']
+)->name('nilai.nilai-akhir-mapel.index');
+
+
+Route::get('/nilai/nilai-siswa', [NilaiSiswaController::class, 'halaman'])
+    ->name('nilai.nilai-siswa.index');
+
+
+Route::get('/nilai/nilai-tp', [NilaiTpController::class, 'halaman'])
+    ->name('nilai.nilai-tp.index');    
+
+
+
+Route::prefix('penilaian')->group(function () {
+
+    Route::resource('capaian-pembelajaran', CapaianPembelajaranController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    Route::resource('tujuan-pembelajaran', TujuanPembelajaranController::class);
+
+    Route::resource('alur-tujuan-pembelajaran', AlurTujuanPembelajaranController::class);
+
+    Route::resource('penilaian', PenilaianController::class);
+
+    Route::resource('nilai-siswa', NilaiSiswaController::class);
+
+    Route::resource('nilai-tp', NilaiTpController::class)
+        ->only(['index', 'store', 'destroy']);
+
+    Route::resource('nilai-akhir-mapel', NilaiAkhirMapelController::class);
+
+    Route::resource('rapor', RaporController::class)
+        ->only(['index', 'store']);
+
+});
 
     Route::get(
         '/listBuktiPembayaran',
@@ -969,8 +1027,10 @@ Route::middleware(['auth', 'role:admin|Akademik|Pendaftaran|keuangan'])->group(f
         ->name('calon-siswa.data');
     Route::post('/calon-siswa/store', [CalonSiswaController::class, 'store'])->name('calon-siswa.store');
     //  Route::post('/calon-siswa/update/{id}', [CalonSiswaController::class, 'update'])->name('calon-siswa.update');
+    
     Route::get('/calon-siswa/edit/{id}', [CalonSiswaController::class, 'edit'])
         ->name('calon-siswa.edit');
+
     Route::get('/calon-siswa/create', [CalonSiswaController::class, 'create'])
         ->name('calon-siswa.create');
 

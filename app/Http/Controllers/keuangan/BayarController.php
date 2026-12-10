@@ -38,7 +38,7 @@ class BayarController extends Controller
         $side = 'bayar';
         $tahun =  TahunAjaran::whereBetween('id', [
             $tahunSekarang - 3,
-            $tahunSekarang
+            $tahunSekarang + 1
         ])
             ->orderBy('id', 'desc')
             ->get();

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Siswa;
+use App\Models\Konfig;
 
 use App\Models\LogModel;
 use Illuminate\Support\Facades\Log;
@@ -15,13 +16,45 @@ class SetKelasController extends Controller
     /**
      * Display a listing of temporary students for setting class.
      */
+
+     var $tahun, $smt;
+
+    public function __construct()
+    {
+        $konfig = Konfig::first();
+        $this->tahun = $konfig->id_thn_ppdb;
+        $this->smt = $konfig->smt;
+    }
+
+
     public function index()
     {
         $side = 'set-kelas';
 
-        $kelas = DB::table('v_sisa_kuota_kelas')
-            ->orderBy('nama_kelas', 'asc')
-            ->get();
+        $kelas = DB::table('tb_kelas as k')
+                        ->leftJoin('tb_jurusan as j', 'k.id_jurusan', '=', 'j.id')
+                        ->leftJoin('tb_siswa as s', function ($join) {
+                            $join->on('k.idx', '=', 's.id_kelas')
+                                ->where('s.id_thn_ajaran', '=', $this->tahun);
+                        })
+                        ->select(
+                            DB::raw('MAX(k.id) AS id'),
+                            DB::raw('MAX(k.nama_kelas) AS nama_kelas'),
+                            DB::raw('MAX(k.id_jurusan) AS id_jurusan'),
+
+                            DB::raw('MAX(j.nama_jurusan) AS nama_jurusan'),
+
+                            DB::raw('MAX(k.kelas) AS kelas'),
+                            DB::raw('MAX(k.alias) AS alias'),
+                            'k.idx',
+                            DB::raw('k.idx AS id_kelas'),
+                            DB::raw('MAX(j.jumlah_siswa) AS kuota_kelas'),
+                            DB::raw('MAX(s.sts_siswa) AS sts_siswa'),
+                            DB::raw('COUNT(s.nipd) AS jml_siswa_di_kelas'),
+                            DB::raw('MAX(j.jumlah_siswa) - COUNT(s.nipd) AS sisa_kuota')
+                        )
+                        ->groupBy('k.idx')
+                        ->get();
 
         return view('pendaftaran.set_kelas.index', [
             'side' => $side,

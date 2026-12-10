@@ -36,6 +36,7 @@ class Bayar extends Model
         'bank_penerima',
         'sts_trans',// 1. menunggu konfirmasi; 2.Lunas; 3.belum lunas 
         'id_tmp_bayar',
+        'id_bayar_regis',
     ];
 
     protected $casts = [

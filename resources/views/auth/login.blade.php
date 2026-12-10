@@ -220,6 +220,17 @@ focus:ring-[#02BC9C] focus:border-transparent transition-all duration-150"
             </button>
           </div>
         </form>
+
+          <div class="mt-6 text-center">
+            <p class="text-sm text-slate-500">
+                Belum punya akun?
+                <a href="{{ route('registerSiswa') }}"
+                  class="font-bold text-[#02BC9C] hover:text-[#02a387] hover:underline">
+                    Daftar Sekarang
+                </a>
+            </p>
+          </div>
+
       </div>
       <!-- Bottom Meta Footer -->
       <footer class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">

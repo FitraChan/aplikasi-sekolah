@@ -54,10 +54,6 @@ class PenilaianGuruController extends Controller
 
         $query->where('id_gtk', $gtk->id);
 
-        //   'nama_kelas'     => trim(
-        //                         ($item->jadwal?->nkelas ?? '') . ' ' .
-        //                         ($item->jadwal?->kelas?->nama_kelas ?? '')
-        //                     ),
         $data = $query
             ->orderBy('id', 'desc')
             ->get()

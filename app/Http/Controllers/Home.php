@@ -18,8 +18,9 @@ class Home extends Controller
         $this->tahun_ppdb = $konfig->id_thn_ppdb;
         $this->smt = $konfig->smt;
 
-      
+        
     }
+
   public function index()
   {
     //SELECT  id_thn_ajaran,id_jurusan,nama_jurusan, target, thn_ajaran,
@@ -134,96 +135,91 @@ class Home extends Controller
 
 
 
-    $bayarSiswa = DB::table('tb_bayar')
-      ->join(
-        'tb_det_bayar',
-        'tb_bayar.id',
-        '=',
-        'tb_det_bayar.id_bayar'
-      )
-      ->leftJoin(
-        'tb_itembayar',
-        'tb_det_bayar.id_item',
-        '=',
-        'tb_itembayar.id'
-      )
-      ->leftJoin(
-        'tb_thn_ajaran',
-        'tb_thn_ajaran.id',
-        '=',
-        'tb_bayar.id_tahun'
-      )
-      ->selectRaw('
-        tb_bayar.id_tahun AS id_tahun,
-        MAX(tb_thn_ajaran.thn_ajaran) AS thn_ajaran,
-        MAX(tb_itembayar.nama_item) AS nama_item,
-        SUM(tb_bayar.tot_bayar) AS SUMT1,
-        SUM(tb_bayar.tot_kwajiban) AS SUMK1,
-        SUM(tb_det_bayar.jml_bayar) AS SUMB,
-        SUM(tb_det_bayar.kwajiban_bayar) AS SUMK2,
-        SUM(tb_det_bayar.potongan) AS SUMP,
-         COUNT(DISTINCT CASE
-            WHEN tb_bayar.tot_bayar = 0
-            THEN tb_bayar.id_siswa
-        END) AS jml_belum_bayar
-       
+    $bayarSiswa = DB::table('tb_bayar as b')
+    ->join('tb_det_bayar as d', 'b.id', '=', 'd.id_bayar')
+    ->leftJoin('tb_siswa as s', 's.nipd', '=', 'b.id_siswa')
+    ->leftJoin('tb_thn_ajaran as t', 't.id', '=', 's.id_thn_ajaran')
+    ->selectRaw('
+        s.id_thn_ajaran,
+        MAX(t.thn_ajaran) AS thn_ajaran,
+
+        SUM(d.kwajiban_bayar) AS SUMK2,
+        SUM(d.potongan) AS SUMP,
+
+        SUM(
+            CASE
+                WHEN b.sts_trans = 2
+                THEN d.jml_bayar
+                ELSE 0
+            END
+        ) AS total_bayar       
     ')
-      ->groupBy('tb_bayar.id_tahun');
+    ->whereNull('b.deleted_at')
+    ->whereNull('d.deleted_at')
+    ->where('s.is_aktif', 1)
+    ->groupBy('s.id_thn_ajaran')
+    ->orderByDesc('s.id_thn_ajaran')
+    ->limit(3)
+    ->get();
 
 
-    $bayarRegistrasi = DB::table('tb_bayar_regis')
-      ->leftJoin(
-        'tb_det_bayar_regis',
-        'tb_bayar_regis.id',
+    $bayarRegistrasi = DB::table('tb_bayar_regis as b')
+    ->leftJoin(
+        'tb_det_bayar_regis as d',
+        'b.id',
         '=',
-        'tb_det_bayar_regis.id_bayar'
-      )
-      ->leftJoin(
-        'tb_itembayar',
-        'tb_det_bayar_regis.id_item',
+        'd.id_bayar'
+    )
+    ->leftJoin(
+        'tb_tmp_siswa as s',
+        'b.id_calon_siswa',
         '=',
-        'tb_itembayar.id'
-      )
-      ->leftJoin(
-        'tb_thn_ajaran',
-        'tb_thn_ajaran.id',
+        's.no_daftar'
+    )
+    ->leftJoin(
+        'tb_thn_ajaran as t',
+        't.id',
         '=',
-        'tb_bayar_regis.id_tahun'
-      )
-      ->selectRaw('
-        tb_bayar_regis.id_tahun AS id_tahun,
-        MAX(tb_thn_ajaran.thn_ajaran) AS thn_ajaran,
-        MAX(tb_itembayar.nama_item) AS nama_item,
-        SUM(tb_bayar_regis.tot_bayar) AS SUMT1,
-        SUM(tb_bayar_regis.total_kwajiban) AS SUMK1,
-        SUM(tb_det_bayar_regis.jml_bayar) AS SUMB,
-        SUM(tb_det_bayar_regis.kwajiban_bayar) AS SUMK2,
-        SUM(tb_det_bayar_regis.potongan) AS SUMP,
-         COUNT(DISTINCT CASE
-            WHEN tb_bayar_regis.tot_bayar = 0
-            THEN tb_bayar_regis.id_calon_siswa
+        's.id_thn_ajaran'
+    )
+    ->selectRaw('
+        s.id_thn_ajaran,
+        MAX(t.thn_ajaran) AS thn_ajaran,
+
+        SUM(d.kwajiban_bayar) AS SUMK2,
+        SUM(d.potongan) AS SUMP,
+
+        SUM(
+            CASE
+                WHEN b.sts_trans = 2
+                THEN d.jml_bayar
+                ELSE 0
+            END
+        ) AS total_bayar,
+
+        COUNT(DISTINCT CASE
+            WHEN d.kwajiban_bayar >
+                (d.potongan +
+                    CASE
+                        WHEN b.sts_trans = 2 THEN d.jml_bayar
+                        ELSE 0
+                    END
+                )
+            THEN b.id_calon_siswa
         END) AS jml_belum_bayar
     ')
-      ->groupBy('tb_bayar_regis.id_tahun');
+    ->whereNull('b.deleted_at')
+    ->whereNull('d.deleted_at')
+    ->where(function ($query) {
+            $query->where('b.status_migrasi', 0)
+                ->orWhereNull('b.status_migrasi');
+        })
+    ->groupBy('s.id_thn_ajaran')
+    ->orderByDesc('s.id_thn_ajaran')
+    ->limit(3)
+    ->get();
       
-    $union = $bayarSiswa->unionAll($bayarRegistrasi);
-
-    $hasil = DB::query()
-      ->fromSub($union, 'pembayaran')
-      ->selectRaw('
-        id_tahun,
-        MAX(thn_ajaran) AS thn_ajaran,
-        MAX(nama_item) AS nama_item,
-        SUM(SUMT1) AS SUMT1,
-        SUM(SUMK1) AS SUMK1,
-        SUM(SUMB) AS SUMB,
-        SUM(SUMK2) AS SUMK2,
-        SUM(SUMP) AS SUMP,
-        SUM(jml_belum_bayar) as jml_belum_bayar
-    ')
-      ->groupBy('id_tahun')
-      ->orderByDesc('id_tahun')
-      ->get();
+ 
 
       $thn = $this->tahun_ppdb;
 
@@ -264,7 +260,10 @@ $jregis = DB::table('tb_tmp_siswa')
 
     return view('dashboard', [
       'data' => $data,
-      'hasil' => $hasil,
+     // 'hasil' => $hasil,
+
+     'bayarSiswa' => $bayarSiswa,
+     'bayarRegistrasi' => $bayarRegistrasi,
       'jdaftar' => $jdaftar,
       'daftar' => $daftar,
       'siswa' => $jsis,

@@ -910,6 +910,9 @@
                     </a>
 
 
+
+
+
                     {{-- Absensi --}}
                     <a href="{{ route('absensi.index') }}"
                         class="sidebar-submenu {{ $side == 'absensi' ? 'sidebar-submenu-active' : '' }}">
@@ -1148,7 +1151,7 @@
                     <svg id="icon-guru" class="w-4 h-4 transition-transform {{ $guruActive ? 'rotate-180' : '' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="m6 9 6 6 6-6"></path>
                     </svg> </button> {{-- Submenu Guru --}}
-                <div id="submenu-guru" class="pl-4 mt-1 space-y-1 {{ $guruActive ? '' : 'hidden' }}"> {{-- Master Guru --}}
+                <div id="submenu-guru" class="pl-4 mt-1 space-y-1 {{ $guruActive ? '' : 'hidden' }}">
                     <a href="{{ route('masterGuru.index') }}" class="sidebar-submenu flex items-center gap-2 {{ $side == 'master-guru' ? 'sidebar-submenu-active' : '' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
@@ -1157,6 +1160,297 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 00-3-3.87" />
                         </svg> <span>Master Guru</span>
                     </a>
+                </div>
+            </div>
+
+
+            @php
+            $penilaianActive = in_array($side, [
+            'capaian-pembelajaran',
+            'tujuan-pembelajaran',
+            'alur-tujuan-pembelajaran',
+            'nilai-akhir-mapel',
+            'nilai-siswa',
+            'nilai-tp',
+            
+            ]);
+            @endphp
+
+            <div>
+                {{-- Menu Penilaian --}}
+                <button type="button"
+                    class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg
+                    text-gray-600 hover:bg-gray-50 hover:text-gray-900
+                    transition-colors font-medium text-sm"
+                    onclick="toggleSidebarSubmenu('submenu-penilaian')">
+
+                    {{-- Icon Penilaian --}}
+                    <svg class="w-5 h-5 text-gray-500"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 3h6v4H9z" />
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="m9 14 2 2 4-4" />
+                    </svg>
+
+                    <span class="flex-1 text-left text-[16px] font-semibold">
+                        Penilaian
+                    </span>
+
+                    {{-- Arrow --}}
+                    <svg id="icon-penilaian"
+                        class="w-4 h-4 transition-transform {{ $penilaianActive ? 'rotate-180' : '' }}"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24">
+
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                </button>
+
+                {{-- Submenu Penilaian --}}
+                <div id="submenu-penilaian"
+                    class="pl-4 mt-1 space-y-1 {{ $penilaianActive ? '' : 'hidden' }}">
+
+
+                    <a href="{{ route('nilai.capaian-pembelajaran.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+            {{ $side == 'capaian-pembelajaran' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                        </svg>
+
+                        <span>Capaian Pembelajaran</span>
+                    </a>
+
+                    {{-- Tujuan Pembelajaran --}}
+                    <a href="{{ route('nilai.tujuan-pembelajaran.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+            {{ $side == 'tujuan-pembelajaran' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2" />
+                        </svg>
+
+                        <span>Tujuan Pembelajaran</span>
+                    </a>
+
+                    {{-- Alur Tujuan Pembelajaran --}}
+                    <a href="{{ route('nilai.alur-tujuan-pembelajaran.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+            {{ $side == 'alur-tujuan-pembelajaran' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M4 19V5" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M4 19h16" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M8 16v-5M12 16V8M16 16v-3" />
+                        </svg>
+
+                        <span>Alur Tujuan Pembelajaran</span>
+                    </a>
+
+                    {{-- Alur Tujuan Pembelajaran --}}
+                    <a href="{{ route('nilai.alur-tujuan-pembelajaran.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'alur-tujuan-pembelajaran' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M4 19V5" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M4 19h16" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M8 16v-5M12 16V8M16 16v-3" />
+                        </svg>
+
+                        <span>Alur Tujuan Pembelajaran</span>
+                    </a>
+
+                    {{-- Nilai Akhir Mata Pelajaran --}}
+                    <a href="{{ route('nilai.nilai-akhir-mapel.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'nilai-akhir-mapel' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5a2 2 0 012-2h2a2 2 0 012 2v2H9V5z" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 12h6M9 16h6" />
+                        </svg>
+
+                        <span>Nilai Akhir Mata Pelajaran</span>
+                    </a>
+
+                    {{-- Nilai Akhir Mata Pelajaran --}}
+<a href="{{ route('nilai.nilai-akhir-mapel.index') }}"
+    class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'nilai-akhir-mapel' ? 'sidebar-submenu-active' : '' }}">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+        class="w-4 h-4 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5a2 2 0 012-2h2a2 2 0 012 2v2H9V5z" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12h6M9 16h6" />
+    </svg>
+
+    <span>Nilai Akhir Mata Pelajaran</span>
+</a>
+
+{{-- Input Nilai Siswa --}}
+<a href="{{ route('nilai.nilai-siswa.index') }}"
+    class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'nilai-siswa' ? 'sidebar-submenu-active' : '' }}">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+        class="w-4 h-4 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v5h5" />
+    </svg>
+
+    <span>Input Nilai Siswa</span>
+</a>
+
+{{-- Input Nilai Siswa --}}
+<a href="{{ route('nilai.nilai-siswa.index') }}"
+    class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'nilai-siswa' ? 'sidebar-submenu-active' : '' }}">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+        class="w-4 h-4 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v5h5" />
+    </svg>
+
+    <span>Input Nilai Siswa</span>
+</a>
+
+{{-- Nilai Tujuan Pembelajaran --}}
+<a href="{{ route('nilai.nilai-tp.index') }}"
+    class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'nilai-tp' ? 'sidebar-submenu-active' : '' }}">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+        class="w-4 h-4 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5a2 2 0 012-2h2a2 2 0 012 2v2H9V5z" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12h6M9 16h6" />
+    </svg>
+
+    <span>Nilai Tujuan Pembelajaran</span>
+</a>
                 </div>
             </div>
 
@@ -2054,6 +2348,9 @@
                     </a>
 
 
+
+
+
                     {{-- Absensi --}}
                     <a href="{{ route('absensi.index') }}"
                         class="sidebar-submenu {{ $side == 'absensi' ? 'sidebar-submenu-active' : '' }}">
@@ -2152,7 +2449,7 @@
                     <svg id="icon-guru" class="w-4 h-4 transition-transform {{ $guruActive ? 'rotate-180' : '' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="m6 9 6 6 6-6"></path>
                     </svg> </button> {{-- Submenu Guru --}}
-                <div id="submenu-guru" class="pl-4 mt-1 space-y-1 {{ $guruActive ? '' : 'hidden' }}"> {{-- Master Guru --}}
+                <div id="submenu-guru" class="pl-4 mt-1 space-y-1 {{ $guruActive ? '' : 'hidden' }}">
                     <a href="{{ route('masterGuru.index') }}" class="sidebar-submenu flex items-center gap-2 {{ $side == 'master-guru' ? 'sidebar-submenu-active' : '' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
@@ -2161,6 +2458,231 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 00-3-3.87" />
                         </svg> <span>Master Guru</span>
                     </a>
+                </div>
+            </div>
+
+            @php
+            $penilaianActive = in_array($side, [
+            'capaian-pembelajaran',
+            'alur-tujuan-pembelajaran',
+            'nilai-akhir-mapel',
+            'nilai-siswa'
+            
+            
+            ]);
+            @endphp
+
+            <div>
+                {{-- Menu Penilaian --}}
+                <button type="button"
+                    class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg
+               text-gray-600 hover:bg-gray-50 hover:text-gray-900
+               transition-colors font-medium text-sm"
+                    onclick="toggleSidebarSubmenu('submenu-penilaian')">
+
+                    {{-- Icon Penilaian --}}
+                    <svg class="w-5 h-5 text-gray-500"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 3h6v4H9z" />
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="m9 14 2 2 4-4" />
+
+                    </svg>
+
+                    <span class="flex-1 text-left text-[16px] font-semibold">
+                        Penilaian
+                    </span>
+
+                    {{-- Arrow --}}
+                    <svg id="icon-penilaian"
+                        class="w-4 h-4 transition-transform {{ $penilaianActive ? 'rotate-180' : '' }}"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24">
+
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+
+                </button>
+
+                {{-- Submenu Penilaian --}}
+                <div id="submenu-penilaian"
+                    class="pl-4 mt-1 space-y-1 {{ $penilaianActive ? '' : 'hidden' }}">
+
+                    <a href="{{ route('nilai.capaian-pembelajaran.index')  }}"
+                        class="sidebar-submenu flex items-center gap-2
+            {{ $side == 'capaian-pembelajaran' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+
+                        </svg>
+
+                        <span>Capaian Pembelajaran</span>
+                    </a>
+
+
+                    <a href="{{ route('nilai.alur-tujuan-pembelajaran.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+            {{ $side == 'alur-tujuan-pembelajaran' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M4 19V5" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M4 19h16" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M8 16v-5M12 16V8M16 16v-3" />
+
+                        </svg>
+
+                        <span>Alur Tujuan Pembelajaran</span>
+                    </a>
+
+                    <a href="{{ route('nilai.nilai-akhir-mapel.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+                        {{ $side == 'nilai-akhir-mapel' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5a2 2 0 012-2h2a2 2 0 012 2v2H9V5z" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 12h6M9 16h6" />
+
+                        </svg>
+
+                        <span>Nilai Akhir Mata Pelajaran</span>
+                    </a>
+
+                   
+                    <a href="{{ route('nilai.nilai-akhir-mapel.index') }}"
+                        class="sidebar-submenu flex items-center gap-2
+                        {{ $side == 'nilai-akhir-mapel' ? 'sidebar-submenu-active' : '' }}">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 shrink-0"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 5a2 2 0 012-2h2a2 2 0 012 2v2H9V5z" />
+
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M9 12h6M9 16h6" />
+                        </svg>
+
+                        <span>Nilai Akhir Mata Pelajaran</span>
+                        </a>
+
+                        
+                        <a href="{{ route('nilai.nilai-siswa.index') }}"
+                            class="sidebar-submenu flex items-center gap-2
+                            {{ $side == 'nilai-siswa' ? 'sidebar-submenu-active' : '' }}">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="w-4 h-4 shrink-0"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2">
+
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z" />
+
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M12 3v5h5" />
+                            </svg>
+
+                            <span>Input Nilai Siswa</span>
+                        </a>
+
+                        <a href="{{ route('nilai.nilai-tp.index') }}"
+    class="sidebar-submenu flex items-center gap-2
+    {{ $side == 'nilai-tp' ? 'sidebar-submenu-active' : '' }}">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+        class="w-4 h-4 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5a2 2 0 012-2h2a2 2 0 012 2v2H9V5z" />
+
+        <path stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12h6M9 16h6" />
+    </svg>
+
+    <span>Nilai Tujuan Pembelajaran</span>
+</a>
+
+
+
+                    
+                    <!-- bawah -->
+
                 </div>
             </div>
             @endif

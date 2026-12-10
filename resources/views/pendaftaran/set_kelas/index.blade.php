@@ -173,17 +173,17 @@
 
                         @php
 
-                            if ($item->sisa < 0) {
+                            if ($item->sisa_kuota < 0) {
 
                                 $kuota = ' - Lebih ' .
-                                    abs($item->sisa) .
-                                    ' Siswa';
+                                    abs($item->sisa_kuota) .
+                                    ' Siswa , Jurusan '.$item->nama_jurusan;
 
                             } else {
 
                                 $kuota = ' - Kuota ' .
-                                    $item->sisa .
-                                    ' Siswa';
+                                    $item->sisa_kuota .
+                                    ' Siswa , Jurusan '.$item->nama_jurusan;
 
                             }
 

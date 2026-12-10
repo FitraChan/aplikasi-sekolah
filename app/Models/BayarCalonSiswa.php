@@ -28,6 +28,7 @@ class BayarCalonSiswa extends Model
         'nipd',
         'bukti_bayar',
         'sts_trans', //1. menunggu konfirmasi; 2.Lunas; 3.belum lunas 
+        'status_migrasi', // 1:telah migrasi, 0:belum migrasi
         'bank_pengirim',
         'bank_penerima'
     ];

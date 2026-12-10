@@ -50,7 +50,7 @@ class BayarCalonSiswaController extends Controller
         $side = 'bayar-calon-siswa';
         $tahun =  TahunAjaran::whereBetween('id', [
             $tahunSekarang - 3,
-            $tahunSekarang
+            $tahunSekarang + 1
         ])
             ->orderBy('id', 'desc')
             ->get();
@@ -224,7 +224,6 @@ class BayarCalonSiswaController extends Controller
                 'kelas:idx,nama_kelas',
                 'statusDaftar',
             ])
-
             ->leftJoinSub($pembayaran, 'p', function ($join) {
 
                 // Jika id_calon_siswa menyimpan tb_tmp_siswa.id
@@ -693,6 +692,7 @@ class BayarCalonSiswaController extends Controller
                 'tgl_bayar'   => date('Y-m-d', strtotime($request->tgl_bayar ?? now())),
                 'id_kasir'    => auth()->user()->id,
                 'keterangan'  => $request->keterangan,
+                'sts_trans' => 2,
                 'bukti_bayar' =>  'uploads/pembayaran/' . $namaBuktiBayar,
             ]);
 
@@ -859,6 +859,10 @@ class BayarCalonSiswaController extends Controller
             ->whereNull('tb_bayar_regis.deleted_at')
             ->whereNull('tb_det_bayar_regis.deleted_at')
             ->where('tb_bayar_regis.id_calon_siswa', $id)
+            // ->where(function ($query) {
+            //     $query->where('status_migrasi', 0)
+            //         ->orWhereNull('status_migrasi');
+            // })
             //  ->where('sts_trans',2)
             ->groupBy(
                 'tb_bayar_regis.id_calon_siswa',
@@ -1498,7 +1502,13 @@ class BayarCalonSiswaController extends Controller
                 ) as total_bayar
             ")
             )
-            ->groupBy('b.id_calon_siswa');
+
+            ->where(function ($query) {
+                $query->where('status_migrasi', 0)
+                    ->orWhereNull('status_migrasi');
+            })
+            ->groupBy('b.id_calon_siswa')
+            ->orderBy('no_daftar', 'asc');
 
 
         /*
@@ -1617,39 +1627,38 @@ class BayarCalonSiswaController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $data = $query
-            ->orderByDesc('tb_tmp_siswa.no_daftar')
-            ->get()
-            ->map(function ($item) {
+       $data = $query
+    ->orderByDesc('tb_tmp_siswa.no_daftar')
+    ->get()
+    ->filter(function ($item) {
+        return (float) $item->kewajiban > 0;
+    })
+    ->map(function ($item) {
 
-                $totalBayar = (float) $item->total_bayar;
-                $kewajiban  = (float) $item->kewajiban;
-                $potongan   = (float) $item->potongan;
-                $sisa       = (float) $item->sisa;
+        $totalBayar = (float) $item->total_bayar;
+        $kewajiban  = (float) $item->kewajiban;
+        $potongan   = (float) $item->potongan;
+        $sisa       = (float) $item->sisa;
 
-                if ($kewajiban <= 0) {
-                    $statusBayar = 'Belum Ada Tagihan';
-                } elseif ($sisa <= 0) {
-                    $statusBayar = 'Lunas';
-                } else {
-                    $statusBayar = 'Belum Lunas';
-                }
+        $statusBayar = $sisa <= 0 ? 'Lunas' : 'Belum Lunas';
 
-                return [
-                    'no_daftar' => $item->no_daftar,
-                    'nama_lengkap' => $item->nama_lengkap,
-                    'tahun_ajaran' => $item->tahunAjaran?->thn_ajaran,
-                    'jurusan' => $item->jurusan?->nama_jurusan,
-                    'kelas' => $item->kelas?->nama_kelas,
-                    'gelombang' => $item->gelombang?->nama_gelombang,
+        return [
+            'no_daftar' => $item->no_daftar,
+            'nama_lengkap' => $item->nama_lengkap,
+            'tahun_ajaran' => $item->tahunAjaran?->thn_ajaran,
+            'jurusan' => $item->jurusan?->nama_jurusan,
+            'kelas' => $item->kelas?->nama_kelas,
+            'gelombang' => $item->gelombang?->nama_gelombang,
 
-                    'total_bayar' => $totalBayar,
-                    'kewajiban' => $kewajiban,
-                    'potongan' => $potongan,
-                    'sisa' => $sisa,
-                    'status_bayar' => $statusBayar,
-                ];
-            });
+            'total_bayar' => $totalBayar,
+            'kewajiban' => $kewajiban,
+            'potongan' => $potongan,
+            'sisa' => $sisa,
+            'status_bayar' => $statusBayar,
+            'status' => $item->statusDaftar?->keterangan
+        ];
+    })
+    ->values();
 
 
         /*
@@ -1684,5 +1693,7 @@ class BayarCalonSiswaController extends Controller
         $pdf->setPaper('A4', 'landscape');
 
         return $pdf->stream('rekap-pembayaran-calon-siswa.pdf');
+
+        // return $data;
     }
 }

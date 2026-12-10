@@ -51,7 +51,7 @@ class SiswaController extends Controller
         $kelas = Kelas::orderBy('nama_kelas')->get();
         $tahunAjaran = TahunAjaran::whereBetween('id', [
             $tahunSekarang - 3,
-            $tahunSekarang
+            $tahunSekarang + 1
         ])
             ->orderBy('id', 'desc')
             ->get();
