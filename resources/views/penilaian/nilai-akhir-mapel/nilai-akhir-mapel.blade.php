@@ -1,9 +1,3 @@
-@extends('layout.app')
-
-@section('title', 'Nilai Akhir Mata Pelajaran')
-@section('page_title', 'Nilai Akhir Mata Pelajaran')
-
-@section('content')
 
 <main class="w-full flex-1 p-4 sm:p-6 lg:p-8 space-y-6 min-w-0">
 
@@ -20,171 +14,108 @@
     {{-- Card utama --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
 
-        <div class="p-5 border-b border-slate-200 flex items-center gap-3">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between gap-3">
 
-            <div class="w-10 h-10 rounded-lg bg-teal-50 border border-teal-100
-                        flex items-center justify-center">
+                <div class="flex items-center gap-3">
 
-                <svg class="w-5 h-5 text-teal-600"
-                    fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
+                    <div class="w-10 h-10 rounded-lg bg-teal-50 border border-teal-100
+                                flex items-center justify-center">
 
-                    <path stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2"
-                        d="M9 17v-2m3 2v-4m3 4V9m3 12H6a2 2 0 01-2-2V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2z"/>
+                        <svg class="w-5 h-5 text-teal-600"
+                            fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
 
-                </svg>
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2"
+                                d="M9 17v-2m3 2v-4m3 4V9m3 12H6a2 2 0 01-2-2V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2z"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+                        <h2 class="font-bold text-slate-800">
+                            Data Nilai Akhir
+                        </h2>
+                        <p class="text-xs text-slate-500">
+                            Pilih jadwal dan semester untuk melihat nilai siswa.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button type="button" id="btnTambah"
+                    class="shrink-0 inline-flex items-center justify-center gap-2
+                        px-4 py-2.5 rounded-lg bg-[#00bfa5]
+                        hover:bg-[#00a892] text-white text-sm font-semibold
+                        disabled:opacity-40 disabled:cursor-not-allowed">
+
+                    <svg class="w-4 h-4" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2"
+                            d="M12 4v16m8-8H4"/>
+
+                    </svg>
+
+                    Tambah Nilai
+
+                </button>
 
             </div>
-
-            <div>
-                <h2 class="font-bold text-slate-800">
-                    Data Nilai Akhir
-                </h2>
-                <p class="text-xs text-slate-500">
-                    Pilih jadwal dan semester untuk melihat nilai siswa.
-                </p>
-            </div>
-
-        </div>
 
         <div class="p-5 space-y-5">
 
             {{-- Filter --}}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">
-                        Jadwal / Mata Pelajaran
-                    </label>
-
-                    <select id="idjadwal">
-                        <option value="">-- Pilih Jadwal --</option>
-
-                        @foreach($jadwal as $item)
-                            <option
-                                value="{{ $item->id }}"
-                                data-mapel="{{ $item->id_mapel }}"
-                                data-tahun="{{ $item->id_tahun }}">
-
-                                {{ $item->mapel->nama_mapel ?? 'Mata Pelajaran' }}
-                                - Kelas {{ $item->nkelas ?? '-' }}
-
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">
-                        Semester
-                    </label>
-
-                    <select id="semester"
-                        class="w-full rounded-lg border border-slate-300
-                               bg-white px-3 py-2.5 text-sm text-slate-700
-                               focus:border-teal-500 focus:ring-2
-                               focus:ring-teal-500/20 focus:outline-none">
-
-                        <option value="">-- Pilih Semester --</option>
-                        <option value="1">Semester 1</option>
-                        <option value="2">Semester 2</option>
-
-                    </select>
-                </div>
-
+                               
                 <div class="flex md:justify-end">
-                    <button type="button" id="btnTambah"
-                        disabled
-                        class="w-full md:w-auto inline-flex items-center
-                               justify-center gap-2 px-4 py-2.5 rounded-lg
-                               bg-[#00bfa5] hover:bg-[#00a892]
-                               text-white text-sm font-semibold
-                               disabled:opacity-40 disabled:cursor-not-allowed">
-
-                        <svg class="w-4 h-4" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round" stroke-width="2"
-                                d="M12 4v16m8-8H4"/>
-
-                        </svg>
-
-                        Tambah Nilai
-
-                    </button>
+                    
                 </div>
 
             </div>
 
             {{-- Informasi --}}
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-3">
 
-                <div>
-                    <h3 class="text-sm font-bold text-slate-800">
-                        Daftar Nilai Akhir Siswa
-                    </h3>
+    <span id="totalData"
+        class="text-xs font-semibold text-teal-700
+               bg-teal-50 border border-teal-100
+               px-3 py-1.5 rounded-full">
+        0 Siswa
+    </span>
 
-                    <p class="text-xs text-slate-500 mt-1">
-                        Nilai akhir mata pelajaran per siswa.
-                    </p>
-                </div>
+    <button type="button" onclick=saveNilai()
+        class="inline-flex items-center justify-center gap-2
+               px-4 py-2.5 rounded-lg bg-[#00bfa5]
+               hover:bg-[#00a892] text-white text-sm font-semibold
+               transition disabled:opacity-40 disabled:cursor-not-allowed">
 
-                <span id="totalData"
-                    class="text-xs font-semibold text-teal-700
-                           bg-teal-50 border border-teal-100
-                           px-3 py-1.5 rounded-full">
-                    0 Siswa
-                </span>
+        <svg class="w-4 h-4" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
 
-            </div>
+            <path stroke-linecap="round"
+                stroke-linejoin="round" stroke-width="2"
+                d="M5 13l4 4L19 7"/>
+
+        </svg>
+
+        Simpan Nilai
+
+    </button>
+
+</div>
 
             {{-- Loading --}}
             <div id="loadingData"
                 class="hidden py-10 text-center text-sm text-slate-500">
                 Memuat data...
-            </div>
-
-            {{-- Empty --}}
-            <div id="emptyData"
-                class="py-12 text-center border border-dashed
-                       border-slate-300 rounded-xl">
-
-                <p class="text-sm font-semibold text-slate-600">
-                    Belum ada data
-                </p>
-
-                <p class="text-xs text-slate-400 mt-1">
-                    Silakan pilih jadwal dan semester terlebih dahulu.
-                </p>
-
-            </div>
-
-            {{-- Tabel --}}
-            <div id="tableWrapper"
-                class="hidden overflow-x-auto border border-slate-200 rounded-xl">
-
-                <table class="w-full text-sm text-left">
-
-                    <thead class="bg-slate-50 text-slate-600">
-                        <tr>
-                            <th class="px-4 py-3 w-16 text-center">No</th>
-                            <th class="px-4 py-3">NIPD</th>
-                            <th class="px-4 py-3">Nama Siswa</th>
-                            <th class="px-4 py-3 text-center">Nilai Akhir</th>
-                            <th class="px-4 py-3 text-center">Status</th>
-                            <th class="px-4 py-3 text-center w-32">Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="tableData" class="divide-y divide-slate-100">
-                    </tbody>
-
-                </table>
-
-            </div>
-
+            </div>                      
+                    <input type="hidden" id="idjadwaltop">
+                
+                    <div id="tableData" class="divide-y divide-slate-100">
+                    </div>                         
         </div>
     </div>
 
@@ -225,6 +156,14 @@
                     <label class="block text-sm font-semibold text-slate-700 mb-2">
                         NIPD Siswa
                     </label>
+
+                    <input type="hidden" id="id_tahun">
+                    <input type="hidden" id="semester">
+                    <input type="hidden" id="id_mapel">
+                    <input type="hidden" id="idjadwal">
+
+
+
 
                     <input type="text" id="nipd" name="nipd"
                         placeholder="Masukkan NIPD siswa"
@@ -306,8 +245,6 @@
     </div>
 </div>
 
-@endsection
-
 
 @push('scripts')
 
@@ -342,13 +279,125 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const urlNilai = '/penilaian/nilai-akhir-mapel';
 
-    const jadwalSelect = new TomSelect('#idjadwal', {
-        placeholder: '-- Pilih Jadwal --',
-        allowEmptyOption: true,
-        create: false,
-        searchField: ['text']
+    let changedRowsharian = {};
+
+    window.tableData = new Tabulator("#tableData", {
+        layout: "fitColumns",
+        placeholder: "Belum ada data nilai siswa",     
+        columns: [
+            {
+                title: "No",
+                width: 70,
+                hozAlign: "center",
+                headerHozAlign: "center",
+                formatter: "rownum"
+            },
+            {
+                title: "NIPD",
+                field: "nipd",
+                width: 140,
+                hozAlign: "center",
+                headerHozAlign: "center",
+            },
+            {
+                title: "Nama Siswa",
+                field: "siswa.nama_lengkap",
+                minWidth: 200,
+                formatter: function(cell) {
+                    return escapeHTML(cell.getValue() ?? '-');
+                }
+            },
+           {
+                title: "Nilai Akhir",
+                field: "nilai_akhir",
+                width: 130,
+                hozAlign: "center",
+                headerHozAlign: "center",
+
+                editor: "number",
+                editorParams: {
+                    min: 0,
+                    max: 100,
+                    step: 0.01
+                },
+
+                formatter: function(cell) {
+                    return cell.getValue() ?? '-';
+                }
+            },
+            {
+                title: "Status",
+                field: "status",
+                width: 130,
+                hozAlign: "center",
+                headerHozAlign: "center",
+                formatter: function(cell) {
+                    const status = cell.getValue();
+
+                    const statusClass = status === 'final'
+                        ? 'bg-teal-50 text-teal-700 border-teal-100'
+                        : 'bg-amber-50 text-amber-700 border-amber-100';
+
+                    return `
+                        <span class="inline-flex px-3 py-1 rounded-full
+                                    border text-xs font-semibold ${statusClass}">
+                            ${escapeHTML(status ?? '-')}
+                        </span>
+                    `;
+                }
+            },
+            {
+                title: "Aksi",
+                width: 100,
+                hozAlign: "center",
+                headerHozAlign: "center",
+                headerSort: false,
+                formatter: function(cell) {
+                    const id = cell.getData().id;
+
+                    return `
+                        <button type="button"
+                            onclick="editNilai(${id})"
+                            class="px-3 py-1.5 rounded-md bg-amber-50
+                                text-amber-700 hover:bg-amber-100
+                                text-xs font-semibold">
+                            Edit
+                        </button>
+                    `;
+                }
+            }
+        ]
     });
 
+    
+    window.tableData.on("cellEdited", function(cell) {
+
+
+        let rowData = cell.getRow().getData();
+        let id = rowData.id;
+
+        if (!changedRowsharian[id]) {
+
+            const {
+                nama_lengkap,
+                ...data
+            } = rowData;
+
+            changedRowsharian[id] = data;
+
+        } else {
+
+            changedRowsharian[id][cell.getField()] = cell.getValue();
+        }
+
+
+
+
+
+    });
+
+
+   
     const semesterSelect = document.getElementById('semester');
 
     const btnTambah = document.getElementById('btnTambah');
@@ -400,13 +449,7 @@ document.addEventListener('DOMContentLoaded', function () {
         alert(message);
     }
 
-    function getSelectedJadwal() {
-        const id = jadwalSelect.getValue();
-
-        return document.querySelector(
-            `#idjadwal option[value="${CSS.escape(id)}"]`
-        );
-    }
+    
 
     function resetError() {
         document.getElementById('errorNipd').textContent = '';
@@ -435,37 +478,28 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Ambil data nilai
-    async function loadNilai() {
-
-        const idjadwal = jadwalSelect.getValue();
-        const semester = semesterSelect.value;
-
-        if (!idjadwal || !semester) {
-            dataNilai = [];
-            renderTable();
+    window.loadNilai = async function(idjadwal,id_tahun,semester,id_mapel) {
+               
+        if (!idjadwal) {
+            dataNilai = [];          
             return;
         }
 
-        loadingData.classList.remove('hidden');
-        emptyData.classList.add('hidden');
-        tableWrapper.classList.add('hidden');
-
+       
         try {
 
-            const response = await fetch(
-                `${urlNilai}?idjadwal=${encodeURIComponent(idjadwal)}&semester=${encodeURIComponent(semester)}`,
-                {
-                    headers: headers(false)
-                }
-            );
+        console.log('idjadwal',idjadwal,'id_tahun',id_tahun,'semester',semester,'id_mapel',id_mapel);
+        
 
-            if (!response.ok) {
-                throw new Error('Gagal mengambil data nilai akhir.');
-            }
+            document.getElementById('idjadwal').value = idjadwal;
+            document.getElementById('id_tahun').value = id_tahun;
+            document.getElementById('semester').value = semester;
+            document.getElementById('id_mapel').value = id_mapel;
 
-            dataNilai = await response.json();
 
-            renderTable();
+
+           document.getElementById('idjadwaltop').value = idjadwal;
+
 
         } catch (error) {
 
@@ -479,80 +513,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Tampilkan tabel
-    function renderTable() {
-
-        totalData.textContent = `${dataNilai.length} Siswa`;
-
-        if (dataNilai.length === 0) {
-            tableData.innerHTML = '';
-            tableWrapper.classList.add('hidden');
-            emptyData.classList.remove('hidden');
-            return;
-        }
-
-        emptyData.classList.add('hidden');
-        tableWrapper.classList.remove('hidden');
-
-        tableData.innerHTML = dataNilai.map((item, index) => {
-
-            const nama = item.siswa?.nama_lengkap
-                ?? item.siswa?.nama_lengkap
-                ?? '-';
-
-            const statusClass = item.status === 'final'
-                ? 'bg-teal-50 text-teal-700 border-teal-100'
-                : 'bg-amber-50 text-amber-700 border-amber-100';
-
-            return `
-                <tr class="hover:bg-slate-50 transition">
-
-                    <td class="px-4 py-3 text-center text-slate-500">
-                        ${index + 1}
-                    </td>
-
-                    <td class="px-4 py-3 font-medium text-slate-700">
-                        ${escapeHTML(item.nipd)}
-                    </td>
-
-                    <td class="px-4 py-3 text-slate-700">
-                        ${escapeHTML(nama)}
-                    </td>
-
-                    <td class="px-4 py-3 text-center font-bold text-slate-800">
-                        ${item.nilai_akhir ?? '-'}
-                    </td>
-
-                    <td class="px-4 py-3 text-center">
-                        <span class="inline-flex px-3 py-1 rounded-full
-                                     border text-xs font-semibold ${statusClass}">
-                            ${escapeHTML(item.status)}
-                        </span>
-                    </td>
-
-                    <td class="px-4 py-3">
-                        <div class="flex justify-center">
-
-                            <button type="button"
-                                onclick="editNilai(${item.id})"
-                                class="px-3 py-1.5 rounded-md bg-amber-50
-                                       text-amber-700 hover:bg-amber-100
-                                       text-xs font-semibold">
-                                Edit
-                            </button>
-
-                        </div>
-                    </td>
-
-                </tr>
-            `;
-        }).join('');
-    }
+  
 
     // Event filter
     function updateFilter() {
 
-        const lengkap = jadwalSelect.getValue() && semesterSelect.value;
 
         btnTambah.disabled = !lengkap;
 
@@ -560,18 +525,17 @@ document.addEventListener('DOMContentLoaded', function () {
             loadNilai();
         } else {
             dataNilai = [];
-            renderTable();
+          
         }
     }
 
-    jadwalSelect.on('change', updateFilter);
-    semesterSelect.addEventListener('change', updateFilter);
+   
 
     // Tambah
     btnTambah.addEventListener('click', function () {
 
         editId = null;
-        formNilai.reset();
+        // formNilai.reset();
 
         openModal(false);
 
@@ -591,20 +555,27 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault();
         resetError();
 
-        const idjadwal = jadwalSelect.getValue();
-        const semester = semesterSelect.value;
+       
+        const idJadwal = document.getElementById('idjadwal').value;
+        const idMapel = document.getElementById('id_mapel').value;
+
+        const idTahun = document.getElementById('id_tahun').value;
+        const semester = document.getElementById('semester').value;
+
+
+
         const option = getSelectedJadwal();
 
-        if (!idjadwal || !semester || !option) {
+        if (!idjadwal) {
             notif('Pilih jadwal dan semester terlebih dahulu.');
             return;
         }
 
         const payload = {
             nipd: nipdInput.value.trim(),
-            idjadwal: idjadwal,
-            id_mapel: option.dataset.mapel,
-            id_thn_ajaran: option.dataset.tahun,
+            idjadwal: idJadwal,
+            id_mapel: idMapel,
+            id_thn_ajaran: idTahun,
             semester: semester,
             nilai_akhir: nilaiInput.value === '' ? null : nilaiInput.value,
             deskripsi: deskripsiInput.value,
@@ -644,9 +615,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             notif(result.message || 'Nilai akhir berhasil disimpan.');
-
+            window.tableData.setData(
+                        `${urlCP}?idjadwal=${encodeURIComponent(idJadwal)}`
+            );
             closeModal();
-            loadNilai();
+          //  loadNilai();
 
         } catch (error) {
 
@@ -668,21 +641,88 @@ document.addEventListener('DOMContentLoaded', function () {
     // Edit
     window.editNilai = function (id) {
 
-        const item = dataNilai.find(data => data.id == id);
+        const row = window.tableData.getRow(id);
 
-        if (!item) return;
+        if (!row) {
+            console.warn('Data nilai tidak ditemukan:', id);
+            return;
+        }
 
-        editId = id;
+        const item = row.getData();
 
+        editId = item.id;
+
+        // Data jadwal
+        document.getElementById('id_tahun').value = item.id_tahun ?? '';
+        document.getElementById('semester').value = item.semester ?? '';
+        document.getElementById('id_mapel').value = item.id_mapel ?? '';
+        document.getElementById('idjadwal').value = item.idjadwal ?? '';
+
+        // Data nilai
         nipdInput.value = item.nipd ?? '';
         nilaiInput.value = item.nilai_akhir ?? '';
         deskripsiInput.value = item.deskripsi ?? '';
         statusInput.value = item.status ?? 'draft';
 
+        // Judul modal
+        document.getElementById('judulModal').textContent = 'Edit Nilai Akhir';
+
         openModal(true);
     };
 
 });
+
+
+
+ async function saveNilai() {
+
+        try {
+
+
+
+            const response = await fetch("{{ url('/nilai/nilai-akhir/update') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document
+                        .querySelector('meta[name="csrf-token"]')
+                        .getAttribute('content')
+                },
+                body: JSON.stringify({
+                    rows: Object.values(changedRowsharian)
+                })
+            });
+
+            const result = await response.json();
+
+            changedRowsharian = {};
+
+           
+
+            Swal.fire({
+            icon: result.success ? 'success' : 'warning',
+            title: result.title,
+            text: result.msg
+        });
+                       
+            console.log(result);
+
+        } catch (error) {
+
+            console.error(error);
+
+                        console.log('gagal');
+
+                          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Terjadi kesalahan pada server'
+        });
+
+
+            
+        }
+    }
 </script>
 
 @endpush

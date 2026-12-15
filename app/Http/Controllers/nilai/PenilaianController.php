@@ -4,6 +4,8 @@ namespace App\Http\Controllers\nilai;
 
 use App\Http\Controllers\Controller;
 use App\Models\Penilaian;
+use App\Models\MasterJadwal;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -22,6 +24,24 @@ class PenilaianController extends Controller
             ->get();
 
         return response()->json($data);
+    }
+
+    public function halaman()
+    {
+        $jadwal = MasterJadwal::with(['kelas'])->where('id',4684)
+            ->get();
+
+        $tujuanPembelajaran = DB::table('tb_tujuan_pembelajaran')
+            ->whereNull('deleted_at')
+            ->orderBy('id')
+            ->get();
+            
+        $side = 'penilaian';
+        return view('penilaian.penilaian', compact(
+            'jadwal',
+            'tujuanPembelajaran',
+            'side'
+        ));
     }
 
     public function store(Request $request)

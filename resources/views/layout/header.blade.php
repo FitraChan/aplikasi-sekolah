@@ -23,8 +23,8 @@
         <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
     </button>
-    <h1 class="text-base sm:text-lg lg:text-xl font-bold text-[#00B686] tracking-tight truncate">Registrasi Siswa
-      Baru</h1>
+    <h1 class="text-base sm:text-lg lg:text-xl font-bold text-[#00B686] tracking-tight truncate">Mobile Information
+      School</h1>
   </div>
   <!-- Right Header Actions (Notifications, Settings, User Info) -->
   <div class="flex items-center gap-2 sm:gap-4 lg:gap-5 flex-shrink-0">

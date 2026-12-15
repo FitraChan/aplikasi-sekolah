@@ -5,6 +5,8 @@ namespace App\Http\Controllers\nilai;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\TujuanPembelajaran;
+use App\Models\CapaianPembelajaran;
+
 
 class TujuanPembelajaranController extends Controller
 {
@@ -18,6 +20,18 @@ class TujuanPembelajaranController extends Controller
             ->get();
 
         return response()->json($data);
+    }
+
+    public function halaman()
+    {
+        $capaianPembelajaran = CapaianPembelajaran::orderBy('id')->get();
+
+        $side = 'tujuan-pembelajaran';
+
+        return view('penilaian.tujuan-pembelajaran', compact(
+            'capaianPembelajaran',
+            'side'
+        ));
     }
 
     public function store(Request $request)

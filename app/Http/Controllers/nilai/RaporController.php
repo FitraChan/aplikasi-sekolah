@@ -26,6 +26,15 @@ class RaporController extends Controller
         return response()->json($data);
     }
 
+    public function halaman()
+    {
+        $side = 'rapor';
+        return view('penilaian.rapor',compact(
+            
+            'side'
+        ));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

@@ -81,7 +81,7 @@ class MasterJadwalController extends Controller
             ->whereBetween('id_tahun', [
                 $tahunSekarang - 3,
                 $tahunSekarang - 1
-            ]);;
+            ]);
 
         if ($request->id_tahun) {
             $query->where('id_tahun', $request->id_tahun);

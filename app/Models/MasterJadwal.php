@@ -18,7 +18,19 @@ class MasterJadwal extends Model
         'angkatan',
     ];
 
-    protected $appends = ['nkelas'];
+    protected $appends = ['nkelas','semester_berjalan'];
+
+    protected function semesterBerjalan(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+
+                $selisih = $this->id_tahun - $this->angkatan;
+
+                return ($selisih * 2) + (int) $this->semester;
+            }
+        );
+    }
 
     protected function nkelas(): Attribute
     {
