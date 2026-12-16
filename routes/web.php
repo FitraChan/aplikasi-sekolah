@@ -424,6 +424,9 @@ Route::get(
 )->name('nilai.capaian-pembelajaran.data');
 
 
+Route::get('/nilai/nilai-siswa/data', [NilaiSiswaController::class, 'data'])
+    ->name('nilai.nilai-siswa.data');
+
 
 Route::prefix('penilaian')->group(function () {
 

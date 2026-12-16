@@ -35,12 +35,15 @@ class SiswaController extends Controller
      */
 
 
-    var $tahun, $smt;
+    var $tahun, $smt, $tahun_ppdb;
 
     public function __construct()
     {
         $konfig = Konfig::first();
         $this->tahun = $konfig->id_tahun;
+
+        $this->tahun_ppdb = $konfig->id_thn_ppdb;
+
         $this->smt = $konfig->smt;
     }
     public function index()
@@ -179,13 +182,15 @@ class SiswaController extends Controller
 
         $data = $query->get()->map(function ($item) use ($tahun) {
 
-            $kelas;
+            
             $selisih = $tahun - $item->id_thn_ajaran;
 
             if ($selisih == 0) {
                 $kelas = 'X';
             } elseif ($selisih == 1) {
                 $kelas = 'XI';
+            } elseif ($selisih == -1) {  // ini masksudnya tahun sekarang 2026/2027 tapi dia sudah mendaftar siswa di tahun 2027/2028
+                  $kelas = 'X';
             } else {
                 $kelas = 'XII';
             }

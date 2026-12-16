@@ -22,6 +22,8 @@
      <link href="https://unpkg.com/tabulator-tables@6.5.0/dist/css/tabulator.min.css" rel="stylesheet">
     <script src="{{ asset('public/ckeditor/ckeditor.js') }}"></script>
     <script src="{{ asset('public/ckfinder/ckfinder.js') }}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.5.0/dist/js/tabulator.min.js"></script>
     <script>
         tailwind.config = {

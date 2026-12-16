@@ -1,4 +1,3 @@
-
 <main class="w-full flex-1 p-4 sm:p-6 lg:p-8 space-y-6 min-w-0">
 
     {{-- Header --}}
@@ -16,62 +15,45 @@
 
         <div class="p-5 border-b border-slate-200 flex items-center justify-between gap-3">
 
-                <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3">
 
-                    <div class="w-10 h-10 rounded-lg bg-teal-50 border border-teal-100
+                <div class="w-10 h-10 rounded-lg bg-teal-50 border border-teal-100
                                 flex items-center justify-center">
 
-                        <svg class="w-5 h-5 text-teal-600"
-                            fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round" stroke-width="2"
-                                d="M9 17v-2m3 2v-4m3 4V9m3 12H6a2 2 0 01-2-2V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2z"/>
-
-                        </svg>
-
-                    </div>
-
-                    <div>
-                        <h2 class="font-bold text-slate-800">
-                            Data Nilai Akhir
-                        </h2>
-                        <p class="text-xs text-slate-500">
-                            Pilih jadwal dan semester untuk melihat nilai siswa.
-                        </p>
-                    </div>
-
-                </div>
-
-                <button type="button" id="btnTambah"
-                    class="shrink-0 inline-flex items-center justify-center gap-2
-                        px-4 py-2.5 rounded-lg bg-[#00bfa5]
-                        hover:bg-[#00a892] text-white text-sm font-semibold
-                        disabled:opacity-40 disabled:cursor-not-allowed">
-
-                    <svg class="w-4 h-4" fill="none"
-                        stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-teal-600"
+                        fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
 
                         <path stroke-linecap="round"
                             stroke-linejoin="round" stroke-width="2"
-                            d="M12 4v16m8-8H4"/>
+                            d="M9 17v-2m3 2v-4m3 4V9m3 12H6a2 2 0 01-2-2V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2z" />
 
                     </svg>
 
-                    Tambah Nilai
+                </div>
 
-                </button>
+                <div>
+                    <h2 class="font-bold text-slate-800">
+                        Data Nilai Akhir
+                    </h2>
+                    <p class="text-xs text-slate-500">
+                        Pilih jadwal dan semester untuk melihat nilai siswa.
+                    </p>
+                </div>
 
             </div>
+
+            
+
+        </div>
 
         <div class="p-5 space-y-5">
 
             {{-- Filter --}}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-                               
+
                 <div class="flex md:justify-end">
-                    
+
                 </div>
 
             </div>
@@ -79,43 +61,43 @@
             {{-- Informasi --}}
             <div class="flex items-center justify-between gap-3">
 
-    <span id="totalData"
-        class="text-xs font-semibold text-teal-700
+                <span id="totalData"
+                    class="text-xs font-semibold text-teal-700
                bg-teal-50 border border-teal-100
                px-3 py-1.5 rounded-full">
-        0 Siswa
-    </span>
+                    0 Siswa
+                </span>
 
-    <button type="button" onclick=saveNilai()
-        class="inline-flex items-center justify-center gap-2
+                <button type="button" onclick=saveNilai()
+                    class="inline-flex items-center justify-center gap-2
                px-4 py-2.5 rounded-lg bg-[#00bfa5]
                hover:bg-[#00a892] text-white text-sm font-semibold
                transition disabled:opacity-40 disabled:cursor-not-allowed">
 
-        <svg class="w-4 h-4" fill="none"
-            stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
 
-            <path stroke-linecap="round"
-                stroke-linejoin="round" stroke-width="2"
-                d="M5 13l4 4L19 7"/>
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2"
+                            d="M5 13l4 4L19 7" />
 
-        </svg>
+                    </svg>
 
-        Simpan Nilai
+                    Simpan Nilai
 
-    </button>
+                </button>
 
-</div>
+            </div>
 
             {{-- Loading --}}
             <div id="loadingData"
                 class="hidden py-10 text-center text-sm text-slate-500">
                 Memuat data...
-            </div>                      
-                    <input type="hidden" id="idjadwaltop">
-                
-                    <div id="tableData" class="divide-y divide-slate-100">
-                    </div>                         
+            </div>
+            <input type="hidden" id="idjadwaltop">
+
+            <div id="tableData" class="divide-y divide-slate-100">
+            </div>
         </div>
     </div>
 
@@ -275,412 +257,356 @@
 </style>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    const urlNilai = '/penilaian/nilai-akhir-mapel';
+            let changedRowsharian = {};
 
-    let changedRowsharian = {};
+    document.addEventListener('DOMContentLoaded', function() {
 
-    window.tableData = new Tabulator("#tableData", {
-        layout: "fitColumns",
-        placeholder: "Belum ada data nilai siswa",     
-        columns: [
-            {
-                title: "No",
-                width: 70,
-                hozAlign: "center",
-                headerHozAlign: "center",
-                formatter: "rownum"
-            },
-            {
-                title: "NIPD",
-                field: "nipd",
-                width: 140,
-                hozAlign: "center",
-                headerHozAlign: "center",
-            },
-            {
-                title: "Nama Siswa",
-                field: "siswa.nama_lengkap",
-                minWidth: 200,
-                formatter: function(cell) {
-                    return escapeHTML(cell.getValue() ?? '-');
-                }
-            },
-           {
-                title: "Nilai Akhir",
-                field: "nilai_akhir",
-                width: 130,
-                hozAlign: "center",
-                headerHozAlign: "center",
+        const urlNilai = '/penilaian/nilai-akhir-mapel';
 
-                editor: "number",
-                editorParams: {
-                    min: 0,
-                    max: 100,
-                    step: 0.01
+
+        window.tableData = new Tabulator("#tableData", {
+            layout: "fitColumns",
+            placeholder: "Belum ada data nilai siswa",
+            columns: [{
+                    title: "No",
+                    width: 70,
+                    hozAlign: "center",
+                    headerHozAlign: "center",
+                    formatter: "rownum"
                 },
-
-                formatter: function(cell) {
-                    return cell.getValue() ?? '-';
-                }
-            },
-            {
-                title: "Status",
-                field: "status",
-                width: 130,
-                hozAlign: "center",
-                headerHozAlign: "center",
-                formatter: function(cell) {
-                    const status = cell.getValue();
-
-                    const statusClass = status === 'final'
-                        ? 'bg-teal-50 text-teal-700 border-teal-100'
-                        : 'bg-amber-50 text-amber-700 border-amber-100';
-
-                    return `
-                        <span class="inline-flex px-3 py-1 rounded-full
-                                    border text-xs font-semibold ${statusClass}">
-                            ${escapeHTML(status ?? '-')}
-                        </span>
-                    `;
-                }
-            },
-            {
-                title: "Aksi",
-                width: 100,
-                hozAlign: "center",
-                headerHozAlign: "center",
-                headerSort: false,
-                formatter: function(cell) {
-                    const id = cell.getData().id;
-
-                    return `
-                        <button type="button"
-                            onclick="editNilai(${id})"
-                            class="px-3 py-1.5 rounded-md bg-amber-50
-                                text-amber-700 hover:bg-amber-100
-                                text-xs font-semibold">
-                            Edit
-                        </button>
-                    `;
-                }
-            }
-        ]
-    });
-
-    
-    window.tableData.on("cellEdited", function(cell) {
-
-
-        let rowData = cell.getRow().getData();
-        let id = rowData.id;
-
-        if (!changedRowsharian[id]) {
-
-            const {
-                nama_lengkap,
-                ...data
-            } = rowData;
-
-            changedRowsharian[id] = data;
-
-        } else {
-
-            changedRowsharian[id][cell.getField()] = cell.getValue();
-        }
-
-
-
-
-
-    });
-
-
-   
-    const semesterSelect = document.getElementById('semester');
-
-    const btnTambah = document.getElementById('btnTambah');
-    const formNilai = document.getElementById('formNilai');
-    const modalNilai = document.getElementById('modalNilai');
-
-    const nipdInput = document.getElementById('nipd');
-    const nilaiInput = document.getElementById('nilai_akhir');
-    const deskripsiInput = document.getElementById('deskripsi');
-    const statusInput = document.getElementById('status');
-
-    const loadingData = document.getElementById('loadingData');
-    const emptyData = document.getElementById('emptyData');
-    const tableWrapper = document.getElementById('tableWrapper');
-    const tableData = document.getElementById('tableData');
-    const totalData = document.getElementById('totalData');
-
-    const btnSimpan = document.getElementById('btnSimpan');
-
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
-
-    let dataNilai = [];
-    let editId = null;
-
-    function headers(json = true) {
-        const result = {
-            'Accept': 'application/json',
-            'X-CSRF-TOKEN': csrfToken
-        };
-
-        if (json) {
-            result['Content-Type'] = 'application/json';
-        }
-
-        return result;
-    }
-
-    function escapeHTML(value) {
-        return String(value ?? '').replace(/[&<>"']/g, char => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#039;'
-        })[char]);
-    }
-
-    function notif(message) {
-        alert(message);
-    }
-
-    
-
-    function resetError() {
-        document.getElementById('errorNipd').textContent = '';
-        document.getElementById('errorNilai').textContent = '';
-
-        const box = document.getElementById('errorNilaiBox');
-        box.textContent = '';
-        box.classList.add('hidden');
-    }
-
-    function openModal(edit = false) {
-        resetError();
-
-        document.getElementById('judulModal').textContent = edit
-            ? 'Edit Nilai Akhir'
-            : 'Tambah Nilai Akhir';
-
-        modalNilai.classList.remove('hidden');
-    }
-
-    function closeModal() {
-        modalNilai.classList.add('hidden');
-        formNilai.reset();
-        resetError();
-        editId = null;
-    }
-
-    // Ambil data nilai
-    window.loadNilai = async function(idjadwal,id_tahun,semester,id_mapel) {
-               
-        if (!idjadwal) {
-            dataNilai = [];          
-            return;
-        }
-
-       
-        try {
-
-        console.log('idjadwal',idjadwal,'id_tahun',id_tahun,'semester',semester,'id_mapel',id_mapel);
-        
-
-            document.getElementById('idjadwal').value = idjadwal;
-            document.getElementById('id_tahun').value = id_tahun;
-            document.getElementById('semester').value = semester;
-            document.getElementById('id_mapel').value = id_mapel;
-
-
-
-           document.getElementById('idjadwaltop').value = idjadwal;
-
-
-        } catch (error) {
-
-            console.error(error);
-            notif(error.message);
-
-        } finally {
-
-            loadingData.classList.add('hidden');
-
-        }
-    }
-
-  
-
-    // Event filter
-    function updateFilter() {
-
-
-        btnTambah.disabled = !lengkap;
-
-        if (lengkap) {
-            loadNilai();
-        } else {
-            dataNilai = [];
-          
-        }
-    }
-
-   
-
-    // Tambah
-    btnTambah.addEventListener('click', function () {
-
-        editId = null;
-        // formNilai.reset();
-
-        openModal(false);
-
-    });
-
-    // Tutup modal
-    document.getElementById('btnTutup').addEventListener('click', closeModal);
-    document.getElementById('btnBatal').addEventListener('click', closeModal);
-
-    modalNilai.addEventListener('click', function (e) {
-        if (e.target === modalNilai) closeModal();
-    });
-
-    // Simpan
-    formNilai.addEventListener('submit', async function (e) {
-
-        e.preventDefault();
-        resetError();
-
-       
-        const idJadwal = document.getElementById('idjadwal').value;
-        const idMapel = document.getElementById('id_mapel').value;
-
-        const idTahun = document.getElementById('id_tahun').value;
-        const semester = document.getElementById('semester').value;
-
-
-
-        const option = getSelectedJadwal();
-
-        if (!idjadwal) {
-            notif('Pilih jadwal dan semester terlebih dahulu.');
-            return;
-        }
-
-        const payload = {
-            nipd: nipdInput.value.trim(),
-            idjadwal: idJadwal,
-            id_mapel: idMapel,
-            id_thn_ajaran: idTahun,
-            semester: semester,
-            nilai_akhir: nilaiInput.value === '' ? null : nilaiInput.value,
-            deskripsi: deskripsiInput.value,
-            status: statusInput.value
-        };
-
-        btnSimpan.disabled = true;
-        btnSimpan.textContent = 'Menyimpan...';
-
-        try {
-
-            const response = await fetch(
-                editId ? `${urlNilai}/${editId}` : urlNilai,
                 {
-                    method: 'POST',
-                    headers: headers(),
-                    body: JSON.stringify(payload)
-                }
-            );
+                    title: "NIPD",
+                    field: "nipd",
+                    width: 140,
+                    hozAlign: "center",
+                    headerHozAlign: "center",
+                },
+                {
+                    title: "Nama Siswa",
+                    field: "siswa.nama_lengkap",
+                    minWidth: 200,
+                    formatter: function(cell) {
+                        return escapeHTML(cell.getValue() ?? '-');
+                    }
+                },
+                {
+                    title: "Nilai Akhir",
+                    field: "nilai_akhir",
+                    width: 130,
+                    hozAlign: "center",
+                    headerHozAlign: "center",
 
-            const result = await response.json();
+                    editor: "number",
+                    editorParams: {
+                        min: 0,
+                        max: 100,
+                        step: 0.01
+                    },
 
-            if (!response.ok) {
+                    formatter: function(cell) {
+                        return cell.getValue() ?? '-';
+                    }
+                },
+                {
+                    title: "Status",
+                    field: "status",
+                    width: 140,
+                    hozAlign: "center",
+                    headerHozAlign: "center",
 
-                if (response.status === 422 && result.errors) {
+                    editor: "list",
+                    editorParams: {
+                        values: {
+                            draft: "Draft",
+                            final: "Final"
+                        },
+                        clearable: false
+                    },
 
-                    document.getElementById('errorNipd').textContent =
-                        result.errors.nipd?.[0] ?? '';
+                    formatter: function(cell) {
+                        const status = cell.getValue();
 
-                    document.getElementById('errorNilai').textContent =
-                        result.errors.nilai_akhir?.[0] ?? '';
+                        const statusClass = status === 'final' ?
+                            'bg-teal-50 text-teal-700 border-teal-100' :
+                            'bg-amber-50 text-amber-700 border-amber-100';
 
-                    return;
-                }
+                        const label = status === 'final' ? 'Final' : 'Draft';
 
-                throw new Error(result.message || 'Gagal menyimpan nilai.');
-            }
+                        return `
+                            <span class="inline-flex px-3 py-1 rounded-full
+                                        border text-xs font-semibold ${statusClass}">
+                                ${label}
+                            </span>
+                        `;
+                    }
+                },
+                // {
+                //     title: "Aksi",
+                //     width: 100,
+                //     hozAlign: "center",
+                //     headerHozAlign: "center",
+                //     headerSort: false,
+                //     formatter: function(cell) {
+                //         const id = cell.getData().id;
 
-            notif(result.message || 'Nilai akhir berhasil disimpan.');
-            window.tableData.setData(
-                        `${urlCP}?idjadwal=${encodeURIComponent(idJadwal)}`
-            );
-            closeModal();
-          //  loadNilai();
+                //         return `
+                //         <button type="button"
+                //             onclick="editNilai(${id})"
+                //             class="px-3 py-1.5 rounded-md bg-amber-50
+                //                 text-amber-700 hover:bg-amber-100
+                //                 text-xs font-semibold">
+                //             Edit
+                //         </button>
+                //     `;
+                //     }
+                // }
+            ]
+        });
 
-        } catch (error) {
 
-            console.error(error);
+        window.tableData.on("cellEdited", function(cell) {
 
-            const box = document.getElementById('errorNilaiBox');
-            box.textContent = error.message;
-            box.classList.remove('hidden');
+    let rowData = cell.getRow().getData();
+    let id = rowData.id;
 
-        } finally {
+    if (!changedRowsharian[id]) {
 
-            btnSimpan.disabled = false;
-            btnSimpan.textContent = 'Simpan';
+        changedRowsharian[id] = {
+            id:rowData.id,
+            nipd: rowData.nipd,
+            idjadwal: rowData.idjadwal,
+            id_mapel: rowData.id_mapel,
+            id_thn_ajaran: rowData.id_thn_ajaran,
+            semester: rowData.semester,
+            nilai_akhir: rowData.nilai_akhir,
+            deskripsi: rowData.deskripsi,
+            status: rowData.status
+        };
 
-        }
+    } else {
 
-    });
+        changedRowsharian[id][cell.getField()] = cell.getValue();
 
-    // Edit
-    window.editNilai = function (id) {
+    }
 
-        const row = window.tableData.getRow(id);
-
-        if (!row) {
-            console.warn('Data nilai tidak ditemukan:', id);
-            return;
-        }
-
-        const item = row.getData();
-
-        editId = item.id;
-
-        // Data jadwal
-        document.getElementById('id_tahun').value = item.id_tahun ?? '';
-        document.getElementById('semester').value = item.semester ?? '';
-        document.getElementById('id_mapel').value = item.id_mapel ?? '';
-        document.getElementById('idjadwal').value = item.idjadwal ?? '';
-
-        // Data nilai
-        nipdInput.value = item.nipd ?? '';
-        nilaiInput.value = item.nilai_akhir ?? '';
-        deskripsiInput.value = item.deskripsi ?? '';
-        statusInput.value = item.status ?? 'draft';
-
-        // Judul modal
-        document.getElementById('judulModal').textContent = 'Edit Nilai Akhir';
-
-        openModal(true);
-    };
+    console.log('changedRowsharian', changedRowsharian);
 
 });
 
 
 
- async function saveNilai() {
+        const semesterSelect = document.getElementById('semester');
+
+       
+        const formNilai = document.getElementById('formNilai');
+        const modalNilai = document.getElementById('modalNilai');
+
+        const nipdInput = document.getElementById('nipd');
+        const nilaiInput = document.getElementById('nilai_akhir');
+        const deskripsiInput = document.getElementById('deskripsi');
+        const statusInput = document.getElementById('status');
+
+        const loadingData = document.getElementById('loadingData');
+        const emptyData = document.getElementById('emptyData');
+        const tableWrapper = document.getElementById('tableWrapper');
+        const tableData = document.getElementById('tableData');
+        const totalData = document.getElementById('totalData');
+
+        const btnSimpan = document.getElementById('btnSimpan');
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+
+        let dataNilai = [];
+        let editId = null;
+
+        function headers(json = true) {
+            const result = {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken
+            };
+
+            if (json) {
+                result['Content-Type'] = 'application/json';
+            }
+
+            return result;
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[char]);
+        }
+
+        function notif(message) {
+            alert(message);
+        }
+
+
+        function openModal(edit = false) {
+           
+
+            document.getElementById('judulModal').textContent = edit ?
+                'Edit Nilai Akhir' :
+                'Tambah Nilai Akhir';
+
+            modalNilai.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modalNilai.classList.add('hidden');
+            formNilai.reset();
+            
+            editId = null;
+        }
+
+        // Ambil data nilai
+        window.loadNilai = async function(idjadwal, id_tahun, semester, id_mapel) {
+
+            if (!idjadwal) {
+                dataNilai = [];
+                return;
+            }
+
+
+            try {
+
+                console.log('idjadwal', idjadwal, 'id_tahun', id_tahun, 'semester', semester, 'id_mapel', id_mapel);
+
+
+                document.getElementById('idjadwal').value = idjadwal;
+                document.getElementById('id_tahun').value = id_tahun;
+                document.getElementById('semester').value = semester;
+                document.getElementById('id_mapel').value = id_mapel;
+
+
+
+                document.getElementById('idjadwaltop').value = idjadwal;
+
+
+            } catch (error) {
+
+                console.error(error);
+                notif(error.message);
+
+            } finally {
+
+                loadingData.classList.add('hidden');
+
+            }
+        }
+
+       
+        // Tutup modal
+        document.getElementById('btnTutup').addEventListener('click', closeModal);
+        document.getElementById('btnBatal').addEventListener('click', closeModal);
+
+        modalNilai.addEventListener('click', function(e) {
+            if (e.target === modalNilai) closeModal();
+        });
+
+        // Simpan
+        formNilai.addEventListener('submit', async function(e) {
+
+            e.preventDefault();
+          
+
+
+            const idJadwal = document.getElementById('idjadwal').value;
+            const idMapel = document.getElementById('id_mapel').value;
+
+            const idTahun = document.getElementById('id_tahun').value;
+            const semester = document.getElementById('semester').value;
+
+
+            if (!idjadwal) {
+                notif('Pilih jadwal dan semester terlebih dahulu.');
+                return;
+            }
+
+            const payload = {
+                nipd: nipdInput.value.trim(),
+                idjadwal: idJadwal,
+                id_mapel: idMapel,
+                id_thn_ajaran: idTahun,
+                semester: semester,
+                nilai_akhir: nilaiInput.value === '' ? null : nilaiInput.value,
+                deskripsi: deskripsiInput.value,
+                status: statusInput.value
+            };
+
+            btnSimpan.disabled = true;
+            btnSimpan.textContent = 'Menyimpan...';
+
+            try {
+
+                const response = await fetch(
+                    editId ? `${urlNilai}/${editId}` : urlNilai, {
+                        method: 'POST',
+                        headers: headers(),
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+
+                    if (response.status === 422 && result.errors) {
+
+                        document.getElementById('errorNipd').textContent =
+                            result.errors.nipd?.[0] ?? '';
+
+                        document.getElementById('errorNilai').textContent =
+                            result.errors.nilai_akhir?.[0] ?? '';
+
+                        return;
+                    }
+
+                    throw new Error(result.message || 'Gagal menyimpan nilai.');
+                }
+
+                notif(result.message || 'Nilai akhir berhasil disimpan.');
+                window.tableData.setData(
+                    `${urlCP}?idjadwal=${encodeURIComponent(idJadwal)}`
+                );
+                closeModal();
+                //  loadNilai();
+
+            } catch (error) {
+
+                console.error(error);
+
+                const box = document.getElementById('errorNilaiBox');
+                box.textContent = error.message;
+                box.classList.remove('hidden');
+
+            } finally {
+
+                btnSimpan.disabled = false;
+                btnSimpan.textContent = 'Simpan';
+
+            }
+
+        });
+
+        // Edit
+        
+
+    });
+
+
+
+    async function saveNilai() {
 
         try {
 
-
-
-            const response = await fetch("{{ url('/nilai/nilai-akhir/update') }}", {
+            const response = await fetch("{{ url('/nilai/nilai-akhir-mapel/update') }}", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -695,32 +621,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const result = await response.json();
 
-            changedRowsharian = {};
+            // changedRowsharian = {};
 
-           
+
 
             Swal.fire({
-            icon: result.success ? 'success' : 'warning',
-            title: result.title,
-            text: result.msg
-        });
-                       
+                icon: result.success ? 'success' : 'warning',
+                title: result.title,
+                text: result.msg
+            });
+
             console.log(result);
 
         } catch (error) {
 
-            console.error(error);
+            console.error('Pesan:', error.message);
+            console.error('File:', error.fileName);
+            console.error('Baris:', error.lineNumber);
+            console.error('Kolom:', error.columnNumber);
 
-                        console.log('gagal');
-
-                          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: 'Terjadi kesalahan pada server'
-        });
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Terjadi kesalahan pada server'
+            });
 
 
-            
+
         }
     }
 </script>

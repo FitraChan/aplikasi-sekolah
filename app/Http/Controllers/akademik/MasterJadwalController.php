@@ -132,7 +132,8 @@ class MasterJadwalController extends Controller
                     'nama_kelas'    => $item->kelas->nama_kelas ?? '',
                     'nama_mapel'    => $item->mapel->nama_mapel ?? '',
                     'nama_gtk'      => $item->guru->nama_gtk ?? '',
-                    'nkelas'        => $item?->nkelas ?? '',
+                    'nkelas'        => $item?->nkelas ?? '',                    
+                    'semester_berjalan' => $item->semester_berjalan,
 
                 ];
             });
@@ -900,7 +901,7 @@ class MasterJadwalController extends Controller
             if (!empty($kelas)) {
 
                 DB::statement("
-                INSERT INTO tb_nilai (
+                INSERT INTO tb_nilai_akhir_mapel (
                     idjadwal,
                     nipd
                 )
@@ -915,6 +916,7 @@ class MasterJadwalController extends Controller
                     AND mj.semester = ?
                     AND s.id_thn_ajaran = ?
                     AND mj.id_kelas = ?
+                    AND s.deleted_at IS NULL
                     AND NOT EXISTS (
                         SELECT 1
                         FROM tb_nilai n
@@ -927,10 +929,14 @@ class MasterJadwalController extends Controller
                     $angkatan,
                     $kelas
                 ]);
+
+        // NOT EXISTS (SELECT 1 FROM tb_nilai n 
+        // WHERE n.idjadwal = mj.id AND n.nipd = s.nipd )
+       //  Ini bagian yang menentukan siswa belum memiliki nilai.
             } elseif (!empty($jurusan)) {
 
                 DB::statement("
-                INSERT INTO tb_nilai (
+                INSERT INTO tb_nilai_akhir_mapel (
                     idjadwal,
                     nipd
                 )
@@ -949,6 +955,7 @@ class MasterJadwalController extends Controller
                         FROM tb_kelas
                         WHERE id_jurusan = ?
                     )
+                    AND s.deleted_at IS NULL
                     AND NOT EXISTS (
                         SELECT 1
                         FROM tb_nilai n

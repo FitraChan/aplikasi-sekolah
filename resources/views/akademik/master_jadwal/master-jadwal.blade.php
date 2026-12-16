@@ -191,35 +191,7 @@
                 field: "tahun_ajaran",
                 width: 180
             },
-
-            {
-                title: "Semester",
-                field: "semester",
-                width: 100,
-                hozAlign: "center",
-
-                formatter: function(cell) {
-
-                    let value = cell.getValue();
-
-                    if (value == 1) {
-                        return "Ganjil";
-                    }
-
-                    if (value == 0) {
-                        return "Genap";
-                    }
-
-                    return "-";
-                }
-            },
-
-            // {
-            //     title: "Kelas",
-            //     field: "nama_kelas",
-            //     width: 180
-            // },
-
+                     
             {
                 title: "Mapel",
                 field: "nama_mapel",
@@ -230,7 +202,7 @@
                 title: "Guru",
                 field: "id_gtk",
 
-                  width: 250,
+                width: 250,
 
                 editor: "list",
 
@@ -245,6 +217,23 @@
                     return guruOptions[cell.getValue()] ?? "-";
                 }
             },
+
+              {
+                title: "Semester",
+                field: "semester_berjalan",
+                width: 100,
+                hozAlign: "center",
+
+               
+            },      
+
+            {
+                title: "Kelas",
+                field: "nkelas",
+                width: 150,
+                hozAlign: "center"
+            },
+
 
 
 
