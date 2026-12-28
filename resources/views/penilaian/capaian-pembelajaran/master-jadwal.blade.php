@@ -243,7 +243,10 @@
 
 
 
-      const url = `{{ url('penilaian/capaian-pembelajaran') }}?idmapel=${data.id_mapel}`;
+      const url = `{{ url('nilai/capaian-pembelajaran/index') }}?idmapel=${data.id_mapel}`;
+
+      console.log(url);
+      
    
         if(window.tableData){
 
@@ -252,7 +255,7 @@
        
 
             await window.tableData.setData(
-                    "{{ url('penilaian/capaian-pembelajaran') }}?idmapel=" + encodeURIComponent(data.id_mapel)
+                    "{{ url('nilai/capaian-pembelajaran/index') }}?idmapel=" + encodeURIComponent(data.id_mapel)
             )
         }
 

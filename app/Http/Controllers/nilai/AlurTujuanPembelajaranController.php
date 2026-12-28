@@ -44,7 +44,7 @@ class AlurTujuanPembelajaranController extends Controller
     {
         $tahunSekarang = $this->tahun_ppdb;
 
-        $jadwal = MasterJadwal::with(['mapel', 'kelas'])->where('id', 4684)
+        $jadwal = MasterJadwal::with(['mapel', 'kelas'])
             ->orderBy('id_tahun', 'desc')
             ->get();
 

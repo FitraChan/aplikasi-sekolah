@@ -35,31 +35,71 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm
         overflow-hidden">
 
-        {{-- CARD HEADER --}}
-        <div class="px-6 py-5 border-b border-slate-200
-            flex flex-col sm:flex-row sm:items-center gap-3">
+        
+      
+{{-- CARD HEADER --}}
+<div class="px-6 py-5 border-b border-slate-200
+    flex flex-col lg:flex-row lg:items-center
+    lg:justify-between gap-4">
 
-            <div class="w-10 h-10 rounded-xl bg-teal-50
-                flex items-center justify-center shrink-0">
+    <div class="flex items-center gap-3">
 
-                <i data-lucide="school"
-                    class="w-5 h-5 text-teal-600"></i>
+        <div class="w-10 h-10 rounded-xl bg-teal-50
+            flex items-center justify-center shrink-0">
 
-            </div>
-
-            <div>
-
-                <h2 class="text-lg font-semibold text-slate-800">
-                    Data Set Kelas
-                </h2>
-
-                <p class="text-sm text-slate-500 mt-1">
-                    Daftar siswa yang dapat diatur kelasnya.
-                </p>
-
-            </div>
+            <i data-lucide="school"
+                class="w-5 h-5 text-teal-600"></i>
 
         </div>
+
+        <div>
+
+            <h2 class="text-lg font-semibold text-slate-800">
+                Data Set Kelas
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Daftar siswa yang dapat diatur kelasnya.
+            </p>
+
+        </div>
+
+    </div>
+
+    {{-- SEARCH --}}
+    <div class="relative w-full lg:w-80">
+
+        <i data-lucide="search"
+            class="absolute left-3 top-1/2 -translate-y-1/2
+            w-4 h-4 text-slate-400"></i>
+
+        <input
+            type="text"
+            id="searchKelas"
+            placeholder="Cari nama siswa, jurusan..."
+            class="w-full pl-10 pr-10 py-2.5
+            rounded-xl border border-slate-200
+            text-sm text-slate-700
+            placeholder:text-slate-400
+            focus:border-teal-500
+            focus:ring-2 focus:ring-teal-500/20
+            outline-none transition">
+
+        <button
+            type="button"
+            id="clearSearch"
+            class="hidden absolute right-3 top-1/2
+            -translate-y-1/2 text-slate-400
+            hover:text-red-500">
+
+            <i data-lucide="x" class="w-4 h-4"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
 
 
         {{-- TABLE --}}
@@ -293,6 +333,10 @@
                 hozAlign: "center",
                 width: 60,
             },
+            {
+                title: "NIPD",
+                field: "nipd"
+            },
 
             {
                 title: "Nama Siswa",
@@ -361,6 +405,40 @@
         ],
 
     });
+
+    const searchKelas = document.getElementById('searchKelas');
+const clearSearch = document.getElementById('clearSearch');
+
+searchKelas.addEventListener('input', function () {
+
+    const keyword = this.value.trim().toLowerCase();
+
+    table.setFilter(function (data) {
+
+        return (
+            (data.nama_lengkap || '').toLowerCase().includes(keyword) ||
+            (data.nama_jurusan || '').toLowerCase().includes(keyword) ||
+            (data.nama_kelas || '').toLowerCase().includes(keyword) ||
+            (data.nipd || '').toLowerCase().includes(keyword)
+        );
+
+    });
+
+    clearSearch.classList.toggle('hidden', keyword === '');
+
+});
+
+clearSearch.addEventListener('click', function () {
+
+    searchKelas.value = '';
+
+    table.clearFilter();
+
+    this.classList.add('hidden');
+
+    searchKelas.focus();
+
+});
 
 
     // =====================================================

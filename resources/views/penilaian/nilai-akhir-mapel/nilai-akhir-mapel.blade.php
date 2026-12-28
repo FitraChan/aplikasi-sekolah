@@ -43,7 +43,7 @@
 
             </div>
 
-            
+
 
         </div>
 
@@ -68,11 +68,12 @@
                     0 Siswa
                 </span>
 
-                <button type="button" onclick=saveNilai()
+                <button type="button" 
+                    onclick=saveNilai()
                     class="inline-flex items-center justify-center gap-2
-               px-4 py-2.5 rounded-lg bg-[#00bfa5]
-               hover:bg-[#00a892] text-white text-sm font-semibold
-               transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    px-4 py-2.5 rounded-lg bg-[#00bfa5]
+                    hover:bg-[#00a892] text-white text-sm font-semibold
+                    transition disabled:opacity-40 disabled:cursor-not-allowed">
 
                     <svg class="w-4 h-4" fill="none"
                         stroke="currentColor" viewBox="0 0 24 24">
@@ -257,8 +258,7 @@
 </style>
 
 <script>
-
-            let changedRowsharian = {};
+    let changedRowsharian = {};
 
     document.addEventListener('DOMContentLoaded', function() {
 
@@ -367,38 +367,33 @@
 
         window.tableData.on("cellEdited", function(cell) {
 
-    let rowData = cell.getRow().getData();
-    let id = rowData.id;
+            let rowData = cell.getRow().getData();
+            let id = rowData.id;
+            if (!changedRowsharian[id]) {
 
-    if (!changedRowsharian[id]) {
+                changedRowsharian[id] = {
+                    id: rowData.id,
+                    nipd: rowData.nipd,
+                    idjadwal: rowData.idjadwal,
+                    id_mapel: rowData.id_mapel,
+                    id_thn_ajaran: rowData.id_thn_ajaran,
+                    semester: rowData.semester,
+                    nilai_akhir: rowData.nilai_akhir,
+                    deskripsi: rowData.deskripsi,
+                    status: rowData.status
+                };
 
-        changedRowsharian[id] = {
-            id:rowData.id,
-            nipd: rowData.nipd,
-            idjadwal: rowData.idjadwal,
-            id_mapel: rowData.id_mapel,
-            id_thn_ajaran: rowData.id_thn_ajaran,
-            semester: rowData.semester,
-            nilai_akhir: rowData.nilai_akhir,
-            deskripsi: rowData.deskripsi,
-            status: rowData.status
-        };
+            } else {
+                changedRowsharian[id][cell.getField()] = cell.getValue();
+            }
 
-    } else {
-
-        changedRowsharian[id][cell.getField()] = cell.getValue();
-
-    }
-
-    console.log('changedRowsharian', changedRowsharian);
-
-});
+        });
 
 
 
         const semesterSelect = document.getElementById('semester');
 
-       
+
         const formNilai = document.getElementById('formNilai');
         const modalNilai = document.getElementById('modalNilai');
 
@@ -449,7 +444,7 @@
 
 
         function openModal(edit = false) {
-           
+
 
             document.getElementById('judulModal').textContent = edit ?
                 'Edit Nilai Akhir' :
@@ -461,7 +456,7 @@
         function closeModal() {
             modalNilai.classList.add('hidden');
             formNilai.reset();
-            
+
             editId = null;
         }
 
@@ -501,7 +496,7 @@
             }
         }
 
-       
+
         // Tutup modal
         document.getElementById('btnTutup').addEventListener('click', closeModal);
         document.getElementById('btnBatal').addEventListener('click', closeModal);
@@ -514,7 +509,7 @@
         formNilai.addEventListener('submit', async function(e) {
 
             e.preventDefault();
-          
+
 
 
             const idJadwal = document.getElementById('idjadwal').value;
@@ -596,7 +591,7 @@
         });
 
         // Edit
-        
+
 
     });
 

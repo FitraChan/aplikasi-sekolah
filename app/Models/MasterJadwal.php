@@ -77,11 +77,11 @@ class MasterJadwal extends Model
 
     public function transAjar(){
 
-    return $this->hasMany(
-        TransAjar::class,
-        'idjadwal', // foreign key di tb_trans_ajar
-        'id'        // primary key di tb_master_jadwal
-    );
+        return $this->hasMany(
+            TransAjar::class,
+            'idjadwal', // foreign key di tb_trans_ajar
+            'id'        // primary key di tb_master_jadwal
+        );
     }
 
     public function tahun()
@@ -103,6 +103,15 @@ class MasterJadwal extends Model
         return $this->hasMany(
             PenjadwalanHari::class,
             'idpenjadwalan',
+            'id'
+        );
+    }
+
+    public function nilaiAkhirMapel()
+    {
+        return $this->hasMany(
+            NilaiAkhirMapel::class,
+            'idjadwal',
             'id'
         );
     }

@@ -6,7 +6,9 @@ Materi PBM
 
 @section('top-nav')
 <ol class="breadcrumb">
-    <li class="breadcrumb-item">PBM</li>
+    <li class="breadcrumb-item">  
+        <a href="{{ url('/pbm') }}">PBM</a> 
+    </li>
     <li class="breadcrumb-item">Materi</li>
 </ol>
 @endsection

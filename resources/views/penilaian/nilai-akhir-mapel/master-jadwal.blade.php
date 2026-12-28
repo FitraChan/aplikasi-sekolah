@@ -242,17 +242,14 @@
         if(window.tableData){
 
             await loadNilai(data.id,data.id_tahun,data.semester_berjalan,data.id_mapel);
-
+            //tab-detail-jadwal
        
 
             await window.tableData.setData(
                     "{{ url('penilaian/nilai-akhir-mapel') }}?idjadwal=" + encodeURIComponent(data.id)
             )
         }
-
-        
-        
-        
+                        
       }
 
     function loadData() {

@@ -14,6 +14,8 @@ use App\Models\LogModel;
 use App\Models\JenisSoal;
 use App\Models\Soal;
 use App\Models\Nilai;
+use App\Models\NilaiAkhirMapel;
+
 use App\Models\JawabanPeserta;
 use App\Models\DetailJawabanPeserta;
 
@@ -326,10 +328,10 @@ class PenilaianGuruController extends Controller
             // Insert tb_hadir_siswa
             DB::statement("
                 INSERT INTO tb_hadir_siswa(idtransajar, nipd)
-                SELECT ?, tb_nilai.nipd
-                FROM tb_nilai
-                WHERE tb_nilai.idjadwal = ?
-                ORDER BY tb_nilai.nipd
+                SELECT ?, tb_nilai_akhir_mapel.nipd
+                FROM tb_nilai_akhir_mapel
+                WHERE tb_nilai_akhir_mapel.idjadwal = ?
+                ORDER BY tb_nilai_akhir_mapel.nipd
             ", [$idt, $idjadwal]);
 
 
@@ -692,7 +694,7 @@ class PenilaianGuruController extends Controller
             });
 
         // Jawaban siswa
-        $data['jawabansiswa'] = Nilai::with([
+        $data['jawabansiswa'] = NilaiAkhirMapel::with([
             'siswa.jawabanPesertas' => function ($q) use ($id) {
                 $q->where('quiz_id', $id);
             }

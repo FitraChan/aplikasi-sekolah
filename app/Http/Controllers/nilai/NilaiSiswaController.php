@@ -45,6 +45,7 @@ class NilaiSiswaController extends Controller
 
         $siswa = Siswa::where('id_kelas', $jadwal->id_kelas)
             ->where('id_thn_ajaran', $jadwal->angkatan)
+            ->orderBy('nipd', 'asc')
             ->get();
 
         $nilaiTersimpan = NilaiSiswa::where(
@@ -52,12 +53,13 @@ class NilaiSiswaController extends Controller
             $penilaian->id
         )->get()->keyBy('nipd');
 
-        $data = $siswa->map(function ($item) use ($nilaiTersimpan) {
+        $data = $siswa->map(function ($item) use ($nilaiTersimpan,$penilaian) {
 
             $nilai = $nilaiTersimpan->get($item->nipd);
 
             return [
                 'id' => $nilai?->id,
+                'id_penilaian' => $penilaian->id,
                 'nipd' => $item->nipd,
                 'siswa' => $item,
                 'nilai' => $nilai?->nilai,
@@ -168,6 +170,47 @@ class NilaiSiswaController extends Controller
         ]);
     }
 
+    public function update(Request $request)
+    {
+        try {
+
+            DB::transaction(function () use ($request) {
+
+                foreach ($request->rows as $row) {
+
+                    $id = $row['id'];
+
+                    unset($row['id']);
+
+
+                if($id){
+                    NilaiSiswa::where('id', $id)
+                        ->update($row);
+                }else{
+
+                    NilaiSiswa::create($row);
+                }
+                   
+                }
+            });
+
+            return response()->json([
+                'success' => true,
+                'title'   => 'Sukses',
+                'msg'     => 'Data telah tersimpan'
+            ]);
+
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'success' => false,
+                'title'   => 'Error',
+                'msg'     => 'Gagal menyimpan data',
+                'error'   => $e->getMessage(), // hapus saat production
+            ], 500);
+        }
+    }
+
     public function destroy($id)
     {
         NilaiSiswa::findOrFail($id)->delete();
@@ -241,12 +284,86 @@ class NilaiSiswaController extends Controller
                     'tahun_ajaran'  => $item->tahun->thn_ajaran ?? '',
                     'nama_kelas'    => $item->kelas->nama_kelas ?? '',
                     'nama_mapel'    => $item->mapel->nama_mapel ?? '',
-                    'nama_gtk'      => $item->guru->nama_gtk ?? '',
-                    'nkelas'        => $item?->nkelas ?? '',
+                    'nama_gtk'      => $item->guru->nama_gtk ?? '',                    
+                    'nkelas'        => $item?->nkelas. ' ' .($item->kelas?->nama_kelas ?? ''),                    
+
                     'semester_berjalan' => $item->semester_berjalan,
 
                 ];
             });
+
+        return response()->json($data);
+    }
+
+
+    public function storePenilaian(Request $request)
+    {
+        $validated = $request->validate([
+            'idjadwal'        => 'required|integer|exists:tb_master_jadwal,id',
+            'idtransajar'     => 'nullable|integer',
+            'nama_penilaian'  => 'required|string|max:150',
+            'jenis_penilaian' => 'required|in:formatif,sumatif',
+            'kategori'        => 'required|in:tugas,kuis,praktik,ujian,proyek,lainnya',
+            'tanggal'         => 'nullable|date',
+            'nilai_maksimal'  => 'required|numeric|min:0.01|max:9999.99',
+            'keterangan'      => 'nullable|string',
+             'id_tp' => 'nullable|array',
+            'id_tp.*' => 'exists:tb_tujuan_pembelajaran,id',
+        ]);
+
+        try {
+
+            // Pastikan jadwal benar-benar tersedia
+            $jadwal = MasterJadwal::findOrFail($validated['idjadwal']);
+
+            $penilaian = DB::transaction(function () use ($validated) {
+
+                $data = Penilaian::create([
+                    'idjadwal'        => $validated['idjadwal'],
+                    'idtransajar'     => $validated['idtransajar'] ?? null,
+                    'nama_penilaian'  => $validated['nama_penilaian'],
+                    'jenis_penilaian' => $validated['jenis_penilaian'],
+                    'kategori'        => $validated['kategori'],
+                    'tanggal'         => $validated['tanggal'] ?? null,
+                    'nilai_maksimal'  => $validated['nilai_maksimal'],
+                    'keterangan'      => $validated['keterangan'] ?? null,
+                ]);
+
+                if (!empty($validated['id_tp'])) {
+                    $data->tujuanPembelajaran()->sync(
+                        $validated['id_tp']
+                    );
+                }
+
+            });
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Penilaian berhasil dibuat.',
+                'data' => $penilaian
+            ]);
+
+        } catch (\Throwable $e) {
+
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal membuat penilaian.'
+            ], 500);
+        }
+    }
+
+    public function daftarPenilaian(Request $request)
+    {
+        $request->validate([
+            'idjadwal' => 'required|integer|exists:tb_master_jadwal,id',
+        ]);
+
+        $data = Penilaian::with('penilaianTp.tujuanPembelajaran')->where('idjadwal', $request->idjadwal)
+            ->orderByDesc('tanggal')
+            ->orderByDesc('id')
+            ->get();
 
         return response()->json($data);
     }

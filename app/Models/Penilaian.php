@@ -68,4 +68,12 @@ class Penilaian extends Model
             'id_penilaian'
         );
     }
+
+    public function penilaianTp()
+    {
+        return $this->hasMany(
+            PenilaianTp::class,
+            'id_penilaian'
+        );
+    }
 }

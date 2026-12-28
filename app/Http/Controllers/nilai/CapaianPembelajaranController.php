@@ -32,7 +32,7 @@ class CapaianPembelajaranController extends Controller
     public function index(Request $request)
     {
         $data = CapaianPembelajaran::with('mapel')
-            ->when($request->id_mapel, function ($query, $idMapel) {
+            ->when($request->idmapel, function ($query, $idMapel) {
                 $query->where('id_mapel', $idMapel);
             })
             ->orderBy('id', 'desc')

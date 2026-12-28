@@ -6,16 +6,24 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\TujuanPembelajaran;
 use App\Models\CapaianPembelajaran;
+use App\Models\AlurTujuanPembelajaran;
+
 
 
 class TujuanPembelajaranController extends Controller
 {
     public function index(Request $request)
     {
-        $data = TujuanPembelajaran::with('capaianPembelajaran')
-            ->when($request->id_cp, function ($query, $idCp) {
-                $query->where('id_cp', $idCp);
-            })
+        // $data = TujuanPembelajaran::with('capaianPembelajaran')
+
+        //     ->when($request->id_cp, function ($query, $idCp) {
+        //         $query->where('id_cp', $idCp);
+        //     })
+        //     ->orderBy('urutan')
+        //     ->get();
+
+         $data = AlurTujuanPembelajaran::with('tujuanPembelajaran')
+            ->where('idjadwal', $request->idjadwal)
             ->orderBy('urutan')
             ->get();
 

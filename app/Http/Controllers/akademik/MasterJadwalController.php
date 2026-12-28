@@ -132,7 +132,7 @@ class MasterJadwalController extends Controller
                     'nama_kelas'    => $item->kelas->nama_kelas ?? '',
                     'nama_mapel'    => $item->mapel->nama_mapel ?? '',
                     'nama_gtk'      => $item->guru->nama_gtk ?? '',
-                    'nkelas'        => $item?->nkelas ?? '',                    
+                    'nkelas'        => $item?->nkelas. ' ' .($item->kelas?->nama_kelas ?? ''),                    
                     'semester_berjalan' => $item->semester_berjalan,
 
                 ];

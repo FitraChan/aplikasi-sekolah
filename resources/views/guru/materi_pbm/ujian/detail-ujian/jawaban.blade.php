@@ -103,13 +103,13 @@
                 width: 120,
                 formatter: function(cell) {
                     let data = cell.getData();
-                    if (data.total_skor == 0) {
+                    // if (data.total_skor == 0) {
 
-                        return `
+                    //     return `
                        
-                    `;
+                    // `;
 
-                    } else {
+                    // } else {
 
                         return `
                         <a href="{{ url('pbm/detail-ujian-siswa') }}/${data.id_jawaban}"
@@ -121,7 +121,7 @@
 
                         </a>
                     `;
-                    }
+                    //}
                 }
             }
 

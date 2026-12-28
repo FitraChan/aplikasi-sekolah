@@ -223,12 +223,12 @@ Route::middleware(['auth', 'role:admin|keuangan'])->group(function () {
     Route::get('/bayar', [BayarController::class, 'index'])
         ->name('bayar.index');
 
-   
+
 
     Route::get('/siswa/cetak-pdf', [BayarController::class, 'cetakPdf'])
-    ->name('siswa.cetakPdf');
+        ->name('siswa.cetakPdf');
 
-       
+
 
     Route::get('/updateStatusTransaksi/{id}', [BayarController::class, 'updateStatusTransaksi'])->name('updateStatusTransaksi');
 
@@ -236,12 +236,12 @@ Route::middleware(['auth', 'role:admin|keuangan'])->group(function () {
 
 
     Route::get('/calon-siswa/cetak-pdf', [BayarCalonSiswaController::class, 'cetakPdf'])
-    ->name('calonSiswa.cetakPdf');
+        ->name('calonSiswa.cetakPdf');
 
 
     Route::put('/updateStatusDanBayarTransaksi', [BayarController::class, 'updateStatusDanBayarTransaksi'])->name('updateStatusDanBayarTransaksi');
 
-    
+
 
     Route::put('/updateStatusDanBayarTransaksiCalonSiswa', [BayarCalonSiswaController::class, 'updateStatusDanBayarTransaksi'])->name('updateStatusDanBayarTransaksiCalonSiswa');
 
@@ -340,115 +340,160 @@ Route::middleware(['auth', 'role:admin|keuangan'])->group(function () {
 Route::middleware(['auth', 'role:admin|Pendaftaran|keuangan|Akademik'])->group(function () {
 
 
-Route::get(
-    '/nilai/alur-tujuan-pembelajaran',
-    [AlurTujuanPembelajaranController::class, 'halaman']
-)->name('nilai.alur-tujuan-pembelajaran.index');
+    Route::get(
+        '/nilai/alur-tujuan-pembelajaran',
+        [AlurTujuanPembelajaranController::class, 'halaman']
+    )->name('nilai.alur-tujuan-pembelajaran.index');
 
 
-Route::get(
-    '/nilai/capaian-pembelajaran',
-    [CapaianPembelajaranController::class, 'halaman']
-)->name('nilai.capaian-pembelajaran.index');
-
-Route::get(
-    '/nilai/nilai-akhir-mapel',
-    [NilaiAkhirMapelController::class, 'halaman']
-)->name('nilai.nilai-akhir-mapel.index');
+    Route::get(
+        '/nilai/capaian-pembelajaran',
+        [CapaianPembelajaranController::class, 'halaman']
+    )->name('nilai.capaian-pembelajaran.index');
 
 
-Route::get('/nilai/nilai-siswa', [NilaiSiswaController::class, 'halaman'])
-    ->name('nilai.nilai-siswa.index');
+      Route::get(
+        '/nilai/capaian-pembelajaran/index',
+        [CapaianPembelajaranController::class, 'index']
+    )->name('nilai.capaian-pembelajaran.index');
 
 
-Route::get('/nilai/nilai-tp', [NilaiTpController::class, 'halaman'])
-    ->name('nilai.nilai-tp.index');   
 
-Route::get('/nilai/penilaian/halaman',
-    [PenilaianController::class, 'halaman']
-)->name('nilai.penilaian.halaman');
-
-// API data penilaian
-Route::get('/nilai/penilaian',
-    [PenilaianController::class, 'index']
-)->name('nilai.penilaian.index');
-
-// CRUD Penilaian
-Route::post('/nilai/penilaian',
-    [PenilaianController::class, 'store']
-)->name('nilai.penilaian.store');
-
-Route::get('/nilai/penilaian/{id}',
-    [PenilaianController::class, 'show']
-)->name('nilai.penilaian.show');
-
-Route::put('/nilai/penilaian/{id}',
-    [PenilaianController::class, 'update']
-)->name('nilai.penilaian.update');
-
-Route::delete('/nilai/penilaian/{id}',
-    [PenilaianController::class, 'destroy']
-)->name('nilai.penilaian.destroy'); 
+    Route::get(
+        '/nilai/nilai-akhir-mapel',
+        [NilaiAkhirMapelController::class, 'halaman']
+    )->name('nilai.nilai-akhir-mapel.index');
 
 
-// Halaman Rapor
-Route::get('/nilai/rapor/halaman',
-    [RaporController::class, 'halaman']
-)->name('nilai.rapor.halaman');
+    Route::get('/nilai/nilai-siswa', [NilaiSiswaController::class, 'halaman'])
+        ->name('nilai.nilai-siswa.index');
 
 
-Route::get(
-    '/nilai/tujuan-pembelajaran/halaman',
-    [TujuanPembelajaranController::class, 'halaman']
-)->name('nilai.tujuan-pembelajaran.halaman');
-//AlurTujuanPembelajaranController
-
-Route::get(
-    '/nilai/alur-tujuan-pembelajaran/data',
-    [AlurTujuanPembelajaranController::class, 'data']
-)->name('nilai.alur-tujuan-pembelajaran.data');
-
-Route::get(
-    '/nilai/nilai-akhir-mapel/data',
-    [NilaiAkhirMapelController::class, 'data']
-)->name('nilai.nilai-akhir-mapel.data');
-
-Route::post(
-    '/nilai/nilai-akhir-mapel/update',
-    [NilaiAkhirMapelController::class, 'update']
-)->name('nilai.nilai-akhir-mapel.update');
-
-Route::get(
-    '/nilai/capaian-pembelajaran/data',
-    [CapaianPembelajaranController::class, 'data']
-)->name('nilai.capaian-pembelajaran.data');
+    Route::get('/nilai/nilai-tp', [NilaiTpController::class, 'halaman'])
+        ->name('nilai.nilai-tp.index');
 
 
-Route::get('/nilai/nilai-siswa/data', [NilaiSiswaController::class, 'data'])
-    ->name('nilai.nilai-siswa.data');
+    Route::get(
+        '/nilai/penilaian/halaman',
+        [PenilaianController::class, 'halaman']
+    )->name('nilai.penilaian.halaman');
+
+    // API data penilaian
+    Route::get(
+        '/nilai/penilaian',
+        [PenilaianController::class, 'index']
+    )->name('nilai.penilaian.index');
+
+    // CRUD Penilaian
+    Route::post(
+        '/nilai/penilaian',
+        [PenilaianController::class, 'store']
+    )->name('nilai.penilaian.store');
+
+    Route::get(
+        '/nilai/penilaian/{id}',
+        [PenilaianController::class, 'show']
+    )->name('nilai.penilaian.show');
+
+    Route::put(
+        '/nilai/penilaian/{id}',
+        [PenilaianController::class, 'update']
+    )->name('nilai.penilaian.update');
+
+    Route::delete(
+        '/nilai/penilaian/{id}',
+        [PenilaianController::class, 'destroy']
+    )->name('nilai.penilaian.destroy');
 
 
-Route::prefix('penilaian')->group(function () {
+    Route::post('/nilai/nilai-tp/simpan', [
+        NilaiTpController::class,
+        'simpan'
+    ])->name('penilaian.nilai-tp.simpan');
 
-    Route::resource('capaian-pembelajaran', CapaianPembelajaranController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
-    Route::resource('tujuan-pembelajaran', TujuanPembelajaranController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
-    Route::resource('alur-tujuan-pembelajaran', AlurTujuanPembelajaranController::class);
 
-   // Route::resource('penilaian', PenilaianController::class);
 
-    Route::resource('nilai-siswa', NilaiSiswaController::class);
+    // Halaman Rapor
+    Route::get(
+        '/nilai/rapor/halaman',
+        [RaporController::class, 'halaman']
+    )->name('nilai.rapor.halaman');
 
-    Route::resource('nilai-tp', NilaiTpController::class)
-        ->only(['index', 'store', 'destroy']);
 
-    Route::resource('nilai-akhir-mapel', NilaiAkhirMapelController::class);
+    Route::get(
+        '/nilai/tujuan-pembelajaran/halaman',
+        [TujuanPembelajaranController::class, 'halaman']
+    )->name('nilai.tujuan-pembelajaran.halaman');
+    //AlurTujuanPembelajaranController
 
-    Route::resource('rapor', RaporController::class)
-        ->only(['index', 'store']);
+    Route::get(
+        '/nilai/alur-tujuan-pembelajaran/data',
+        [AlurTujuanPembelajaranController::class, 'data']
+    )->name('nilai.alur-tujuan-pembelajaran.data');
 
-});
+    Route::get(
+        '/nilai/nilai-akhir-mapel/data',
+        [NilaiAkhirMapelController::class, 'data']
+    )->name('nilai.nilai-akhir-mapel.data');
+
+    Route::post(
+        '/nilai/nilai-akhir-mapel/update',
+        [NilaiAkhirMapelController::class, 'update']
+    )->name('nilai.nilai-akhir-mapel.update');
+
+    Route::get(
+        '/nilai/capaian-pembelajaran/data',
+        [CapaianPembelajaranController::class, 'data']
+    )->name('nilai.capaian-pembelajaran.data');
+
+
+    Route::get('/nilai/nilai-siswa/data', [NilaiSiswaController::class, 'data'])
+        ->name('nilai.nilai-siswa.data');
+
+    Route::get(
+        '/nilai/nilai/data',
+        [PenilaianController::class, 'data']
+    )->name('nilai.nilai.data');
+
+    Route::post('/nilai/store-penilaian', [
+        NilaiSiswaController::class,
+        'storePenilaian'
+    ])->name('nilai.nilai-siswa.store-penilaian');
+
+    Route::get('/nilai/daftar-penilaian', [
+        NilaiSiswaController::class,
+        'daftarPenilaian'
+    ])->name('nilai.nilai-siswa.daftar-penilaian');
+
+
+    Route::post('/nilai/nilai-siswa/update', [
+        NilaiSiswaController::class,
+        'update'
+    ])->name('nilai.nilai-siswa.update');
+
+
+    Route::prefix('penilaian')->group(function () {
+
+        Route::resource('capaian-pembelajaran', CapaianPembelajaranController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+
+        Route::resource('tujuan-pembelajaran', TujuanPembelajaranController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+
+        Route::resource('alur-tujuan-pembelajaran', AlurTujuanPembelajaranController::class);
+
+        // Route::resource('penilaian', PenilaianController::class);
+
+        Route::resource('nilai-siswa', NilaiSiswaController::class);
+
+        Route::resource('nilai-tp', NilaiTpController::class)
+            ->only(['index', 'store', 'destroy']);
+
+        Route::resource('nilai-akhir-mapel', NilaiAkhirMapelController::class);
+
+        Route::resource('rapor', RaporController::class)
+            ->only(['index', 'store']);
+    });
 
     Route::get(
         '/listBuktiPembayaran',
@@ -1089,7 +1134,7 @@ Route::middleware(['auth', 'role:admin|Akademik|Pendaftaran|keuangan'])->group(f
         ->name('calon-siswa.data');
     Route::post('/calon-siswa/store', [CalonSiswaController::class, 'store'])->name('calon-siswa.store');
     //  Route::post('/calon-siswa/update/{id}', [CalonSiswaController::class, 'update'])->name('calon-siswa.update');
-    
+
     Route::get('/calon-siswa/edit/{id}', [CalonSiswaController::class, 'edit'])
         ->name('calon-siswa.edit');
 
